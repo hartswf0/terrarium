@@ -1,14 +1,19 @@
-topo FAILED HTTPError('504 Server Error: Gateway Timeout for url: https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Historical+Topographic+Maps&bbox=-83.92%2C35.65%2C-83.7%2C35.8&prodFormats=GeoTIFF&max=100&offset=0&outputFormat=JSON')
-Traceback (most recent call last):
-  File "/home/runner/work/terrarium/terrarium/tools/walland_history.py", line 288, in main
-    res = fn()
-          ^^^^
-  File "/home/runner/work/terrarium/terrarium/tools/walland_history.py", line 87, in collect_topo
-    r.raise_for_status()
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
-    raise HTTPError(http_error_msg, response=self)
-requests.exceptions.HTTPError: 504 Server Error: Gateway Timeout for url: https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Historical+Topographic+Maps&bbox=-83.92%2C35.65%2C-83.7%2C35.8&prodFormats=GeoTIFF&max=100&offset=0&outputFormat=JSON
-
+topo: api sheets 65
+topo: usable sheets 65 [(1886, 125000), (1892, 125000), (1894, 125000), (1895, 125000), (1901, 125000), (1935, 24000), (1935, 48000), (1936, 24000), (1941, 24000), (1942, 24000), (1953, 24000), (1955, 250000), (1957, 250000), (1960, 250000), (1964, 250000), (1966, 24000), (1979, 24000), (1983, 100000)]
+  topo 1886 Knoxville 1886 1:125000 pixels 3510272
+  wrote topo-1886.jpg 859051 bytes
+  topo 1955 Knoxville 1955 1:250000 pixels 3510272
+  wrote topo-1955.jpg 746930 bytes
+  topo 1936 Blockhouse 1935 1:24000 pixels 478917
+  topo 1936 Maryville 1935 1:24000 pixels 239249
+  topo 1936 Walden%20Creek 1935 1:24000 pixels 265515
+  topo 1936 Wildwood 1935 1:24000 pixels 664644
+  topo 1936 Wear%20Cove 1936 1:24000 pixels 531495
+  topo 1936 Kinzel%20Springs 1936 1:24000 pixels 1330452
+  wrote topo-1936.jpg 644260 bytes
+  topo 1979 Maryville 1979 1:24000 pixels 239249
+  topo 1979 covers too little, skipped 0.06815682659349474
+topo done in 52s ok
 aerial: NAIP years {2012: 12, 2014: 12, 2016: 12, 2018: 12, 2021: 12, 2023: 12, 2025: 12}
   aerial 2012 tiles 12 cover 1.0
   wrote aerial-2012.jpg 501680 bytes
@@ -16,7 +21,7 @@ aerial: NAIP years {2012: 12, 2014: 12, 2016: 12, 2018: 12, 2021: 12, 2023: 12, 
   wrote aerial-2018.jpg 717361 bytes
   aerial 2025 tiles 12 cover 1.0
   wrote aerial-2025.jpg 726685 bytes
-aerial done in 42s ok
+aerial done in 54s ok
 cover: LCMAP years 37 1985 2021
   cover 1985 classes {1: 20444, 2: 83656, 3: 2019, 4: 319782, 5: 468, 6: 1196, 8: 115}
   cover 1989 classes {1: 21002, 2: 83456, 3: 1568, 4: 319899, 5: 473, 6: 1196, 8: 86}
@@ -29,4 +34,4 @@ cover: LCMAP years 37 1985 2021
   cover 2013 classes {1: 22847, 2: 83478, 3: 2443, 4: 317324, 5: 326, 6: 1196, 8: 66}
   cover 2019 classes {1: 22696, 2: 83926, 3: 4732, 4: 314470, 5: 361, 6: 1197, 8: 298}
   cover 2021 classes {1: 22758, 2: 83934, 3: 5462, 4: 313436, 5: 347, 6: 1195, 8: 548}
-cover done in 8s ok
+cover done in 10s ok
