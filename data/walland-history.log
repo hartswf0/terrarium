@@ -1,0 +1,32 @@
+topo FAILED HTTPError('504 Server Error: Gateway Timeout for url: https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Historical+Topographic+Maps&bbox=-83.92%2C35.65%2C-83.7%2C35.8&prodFormats=GeoTIFF&max=100&offset=0&outputFormat=JSON')
+Traceback (most recent call last):
+  File "/home/runner/work/terrarium/terrarium/tools/walland_history.py", line 288, in main
+    res = fn()
+          ^^^^
+  File "/home/runner/work/terrarium/terrarium/tools/walland_history.py", line 87, in collect_topo
+    r.raise_for_status()
+  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/requests/models.py", line 1167, in raise_for_status
+    raise HTTPError(http_error_msg, response=self)
+requests.exceptions.HTTPError: 504 Server Error: Gateway Timeout for url: https://tnmaccess.nationalmap.gov/api/v1/products?datasets=Historical+Topographic+Maps&bbox=-83.92%2C35.65%2C-83.7%2C35.8&prodFormats=GeoTIFF&max=100&offset=0&outputFormat=JSON
+
+aerial: NAIP years {2012: 12, 2014: 12, 2016: 12, 2018: 12, 2021: 12, 2023: 12, 2025: 12}
+  aerial 2012 tiles 12 cover 1.0
+  wrote aerial-2012.jpg 501680 bytes
+  aerial 2018 tiles 12 cover 1.0
+  wrote aerial-2018.jpg 717361 bytes
+  aerial 2025 tiles 12 cover 1.0
+  wrote aerial-2025.jpg 726685 bytes
+aerial done in 42s ok
+cover: LCMAP years 37 1985 2021
+  cover 1985 classes {1: 20444, 2: 83656, 3: 2019, 4: 319782, 5: 468, 6: 1196, 8: 115}
+  cover 1989 classes {1: 21002, 2: 83456, 3: 1568, 4: 319899, 5: 473, 6: 1196, 8: 86}
+  cover 1990 classes {1: 21083, 2: 83427, 3: 1459, 4: 319963, 5: 472, 6: 1196, 8: 80}
+  cover 1995 classes {1: 21421, 2: 83472, 3: 1305, 4: 319907, 5: 309, 6: 1197, 8: 69}
+  cover 2000 classes {1: 21359, 2: 83692, 3: 1720, 4: 319295, 5: 345, 6: 1198, 8: 71}
+  cover 2001 classes {1: 21418, 2: 83673, 3: 1920, 4: 319056, 5: 356, 6: 1197, 8: 60}
+  cover 2007 classes {1: 22553, 2: 83325, 3: 2501, 4: 317638, 5: 366, 6: 1197, 8: 100}
+  cover 2010 classes {1: 22800, 2: 83399, 3: 2365, 4: 317541, 5: 327, 6: 1196, 8: 52}
+  cover 2013 classes {1: 22847, 2: 83478, 3: 2443, 4: 317324, 5: 326, 6: 1196, 8: 66}
+  cover 2019 classes {1: 22696, 2: 83926, 3: 4732, 4: 314470, 5: 361, 6: 1197, 8: 298}
+  cover 2021 classes {1: 22758, 2: 83934, 3: 5462, 4: 313436, 5: 347, 6: 1195, 8: 548}
+cover done in 8s ok
