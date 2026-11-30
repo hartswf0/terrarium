@@ -398,8 +398,8 @@ function runScenario() {
 }
 
 /* -------------------------------------------------------------------- OSM */
-var OSMQ = '[out:json][timeout:90][bbox:35.65,-83.92,35.80,-83.70];(way[highway];way[building];way[waterway];way[railway];node[place];node[amenity][name];way[amenity][name];node[natural=peak];node[historic][name];);out tags geom qt;';
-var MIRRORS = ['https://overpass-api.de/api/interpreter', 'https://overpass.private.coffee/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
+var OSMQ = '[out:json][timeout:120][bbox:35.65,-83.92,35.80,-83.70];(way[highway];way[building];way[waterway];way[railway];node[place];node[amenity][name];way[amenity][name];node[natural=peak];node[historic][name];);out tags geom qt;';
+var MIRRORS = ['https://overpass.private.coffee/api/interpreter', 'https://overpass-api.de/api/interpreter', 'https://overpass.kumi.systems/api/interpreter'];
 var OSM = null, osmMsg = '', ocv = document.createElement('canvas'), otex = null, bldMesh = null;
 var RCLASS = { motorway: 0, motorway_link: 0, trunk: 0, trunk_link: 0, primary: 0, primary_link: 0, secondary: 1, secondary_link: 1, tertiary: 1, tertiary_link: 1, residential: 2, unclassified: 2, living_street: 2, service: 2, road: 2, track: 3, path: 3, footway: 3, cycleway: 3, bridleway: 3, steps: 3 };
 var RNAME = ['MAIN ROADS', 'CONNECTING ROADS', 'LOCAL ROADS', 'TRACKS AND PATHS'];
@@ -459,20 +459,41 @@ function loadOSM(json, how) {
   L.roads = L.bld = true; buildOSM(o);
   osmMsg = how + ': ' + num(o.blds.length) + ' buildings, ' + (o.km[0] + o.km[1] + o.km[2]).toFixed(0) + ' km of roads, ' + o.pois.length + ' named places.';
 }
-function fetchOSM(i) {
-  i = i || 0; if (i >= MIRRORS.length) { osmMsg = 'Live fetch is blocked where this page is running. Use DOWNLOAD FILE, then CHOOSE FILE.'; osmCard(); return; }
-  osmMsg = 'Asking ' + MIRRORS[i].split('/')[2] + ' …'; osmCard();
-  fetch(MIRRORS[i], { method: 'POST', body: 'data=' + encodeURIComponent(OSMQ), headers: { 'Content-Type': 'application/x-www-form-urlencoded' } })
-    .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-    .then(function (j) { loadOSM(j, 'Fetched live'); osmCard(); drawState(); })
-    .catch(function () { fetchOSM(i + 1); });
+var QBOX = '[bbox:35.65,-83.92,35.80,-83.70]';
+var QROADS = '[out:json][timeout:25]' + QBOX + ';(way[highway];node[amenity][name];way[amenity][name];node[historic][name];);out tags geom qt;';
+var QBLDS = '[out:json][timeout:50]' + QBOX + ';way[building];out tags geom qt;';
+var osmBusy = false, osmTick = null;
+function setMsg(m) { osmMsg = m; var el = $('osm-msg'); if (el) el.textContent = m; }
+function ask(q, what, limit, ok, fail) {                                // one request, each mirror in turn, with a hard time limit
+  var i = 0, last = '';
+  (function next() {
+    if (i >= MIRRORS.length) { fail(last); return; }
+    var host = MIRRORS[i].split('/')[2], t0 = Date.now(), ctl = window.AbortController ? new AbortController() : null, timedOut = false;
+    clearInterval(osmTick); osmTick = setInterval(function () { setMsg('Asking ' + host + ' for ' + what + ' … ' + Math.round((Date.now() - t0) / 1000) + ' s (gives up at ' + limit + ' s)'); }, 500);
+    var killer = setTimeout(function () { timedOut = true; if (ctl) ctl.abort(); }, limit * 1000);
+    fetch(MIRRORS[i], { method: 'POST', body: 'data=' + encodeURIComponent(q), headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, signal: ctl ? ctl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error(r.status === 429 ? 'server busy (429)' : r.status === 504 ? 'server timed out (504)' : 'HTTP ' + r.status); return r.json(); })
+      .then(function (j) { if (!j.elements || (j.remark && !j.elements.length)) throw new Error(j.remark ? 'server gave up: ' + String(j.remark).slice(0, 60) : 'empty answer'); clearTimeout(killer); clearInterval(osmTick); MIRRORS.unshift(MIRRORS.splice(i, 1)[0]); ok(j.elements, host); })
+      .catch(function (e) { clearTimeout(killer); clearInterval(osmTick); var quick = Date.now() - t0 < 400; last = host + ': ' + (timedOut ? 'no answer in ' + limit + ' s' : quick && !/HTTP|busy|gave|empty|timed/.test(String(e && e.message)) ? 'request blocked' : (e && e.message) || 'failed'); i++; next(); });
+  })();
+}
+function fetchOSM() {
+  if (osmBusy) return; osmBusy = true; osmCard();
+  ask(QROADS, 'roads', 30, function (roads, host) {
+    try { loadOSM({ elements: roads }, 'Roads from ' + host); } catch (e) { setMsg('Roads arrived but could not be used: ' + e.message); osmBusy = false; return; }
+    var got = osmMsg; drawState(); osmCard();
+    ask(QBLDS, 'buildings', 60, function (blds, host2) {
+      osmBusy = false; try { loadOSM({ elements: roads.concat(blds) }, 'Fetched live'); } catch (e) { osmMsg = got + ' Buildings could not be used: ' + e.message; }
+      drawState(); osmCard();
+    }, function (why) { osmBusy = false; osmMsg = got + ' Buildings did not arrive (' + why + '). Tap FETCH LIVE to try again.'; osmCard(); });
+  }, function (why) { osmBusy = false; osmMsg = 'No server answered (' + why + '). If this says blocked, the page is inside the Claude app: use DOWNLOAD FILE then CHOOSE FILE. Otherwise the OpenStreetMap servers are busy; try again in a minute.'; osmCard(); });
 }
 function osmCard() {
   card('<p class="big">ROADS AND BUILDINGS</p><p>' + (OSM ? 'OpenStreetMap data is loaded.' : 'This comes from OpenStreetMap. It is not stored in the page; it is read in when you ask.') + '</p><p id="osm-msg" style="color:var(--am)">' + osmMsg + '</p>' +
-    '<button class="cb pri" id="osm-live">FETCH LIVE</button><a class="cb" target="_blank" rel="noopener" href="' + MIRRORS[0] + '?data=' + encodeURIComponent(OSMQ) + '">DOWNLOAD FILE</a>' +
+    '<button class="cb pri" id="osm-live">FETCH LIVE</button><a class="cb" target="_blank" rel="noopener" href="https://overpass-api.de/api/interpreter?data=' + encodeURIComponent(OSMQ) + '">DOWNLOAD FILE</a>' +
     '<label class="cb">CHOOSE FILE<input id="osm-file" type="file" accept=".json,.geojson,.osm,application/json,*/*" hidden></label><button class="cb" id="osm-x">CLOSE</button>' +
     '<p class="note" style="color:var(--mut);font-size:9px;margin-top:10px">FETCH LIVE works when the page is served from your own site. Inside the Claude app the network is closed, so download the file with the second button and pick it with the third. © OpenStreetMap contributors.</p>');
-  $('osm-live').onclick = function () { fetchOSM(0); };
+  $('osm-live').onclick = function () { fetchOSM(); }; if (osmBusy) $('osm-live').textContent = 'FETCHING …';
   $('osm-x').onclick = function () { card(''); drawState(); };
   $('osm-file').onchange = function () { var f = this.files && this.files[0]; if (!f) return; osmMsg = 'Reading ' + f.name + ' …'; $('osm-msg').textContent = osmMsg; var rd = new FileReader();
     rd.onload = function () { try { loadOSM(JSON.parse(String(rd.result)), 'Loaded ' + f.name); } catch (e) { osmMsg = 'Could not use ' + f.name + ': ' + (e && e.message || e); } osmCard(); drawState(); };
