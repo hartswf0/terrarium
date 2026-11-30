@@ -79,48 +79,73 @@ def warp_into(src, dst, clip=None, resampling=None):
 # ------------------------------------------------------------------ topo maps
 def collect_topo():
     import requests, rasterio
-    url = 'https://tnmaccess.nationalmap.gov/api/v1/products'
-    items, offset = [], 0
-    while True:
-        r = requests.get(url, params={'datasets': 'Historical Topographic Maps', 'bbox': '%s,%s,%s,%s' % (W, S, E, N), 'prodFormats': 'GeoTIFF',
-                                      'max': 100, 'offset': offset, 'outputFormat': 'JSON'}, timeout=120)
-        r.raise_for_status()
-        j = r.json()
-        got = j.get('items', [])
-        items += got
-        log('topo: api page', offset, len(got), 'of', j.get('total'))
-        offset += len(got)
-        if not got or offset >= int(j.get('total') or 0) or offset > 600:
-            break
     maps = []
-    for it in items:
-        href = it.get('downloadURL') or ''
-        if not href.lower().endswith('.tif'):
-            u = it.get('urls') or {}
-            href = u.get('GeoTIFF') or u.get('TIFF') or href
-        if not href.lower().endswith('.tif'):
-            continue
+    QUADS = {'Kinzel Springs': [-83.875, 35.625, -83.75, 35.75], 'Wildwood': [-83.875, 35.75, -83.75, 35.875], 'Blockhouse': [-84.0, 35.625, -83.875, 35.75],
+             'Maryville': [-84.0, 35.75, -83.875, 35.875], 'Wear Cove': [-83.75, 35.625, -83.625, 35.75], 'Walden Creek': [-83.75, 35.75, -83.625, 35.875]}
+
+    def add(href, box, has, title=''):
         m = re.search(r'_(\d{4})_(\d{4,7})_geo\.tif$', href, re.I)
-        yr = int(m.group(1)) if m else None
-        scale = int(m.group(2)) if m else None
-        if yr is None:
-            ys = re.findall(r'\b(1[89]\d\d|20\d\d)\b', it.get('title', ''))
-            yr = int(ys[-1]) if ys else None
-        bb = it.get('boundingBox') or {}
-        try:
-            box = [float(bb['minX']), float(bb['minY']), float(bb['maxX']), float(bb['maxY'])]
-        except Exception:
-            continue
-        if yr is None:
-            continue
-        name = re.sub(r'^.*?/([A-Z]{2})_(.+?)_\d+_\d{4}_\d+_geo\.tif$', r'\2', href)
-        maps.append({'year': yr, 'scale': scale or 24000, 'box': box, 'href': href, 'title': it.get('title', ''), 'quad': name,
-                     'has': box[0] <= WALLAND[0] <= box[2] and box[1] <= WALLAND[1] <= box[3]})
+        if not m:
+            return
+        name = re.sub(r'^.*/[A-Z]{2}_(.+?)_\d+_\d{4}_\d+_geo\.tif$', r'\1', href)
+        maps.append({'year': int(m.group(1)), 'scale': int(m.group(2)), 'box': box, 'href': href, 'title': title, 'quad': name, 'has': has})
+
+    try:                                                              # 1) the product API, which knows each sheet's extent
+        url = 'https://tnmaccess.nationalmap.gov/api/v1/products'
+        items, offset = [], 0
+        while True:
+            j = None
+            for attempt in range(3):
+                try:
+                    r = requests.get(url, params={'datasets': 'Historical Topographic Maps', 'bbox': '%s,%s,%s,%s' % (W, S, E, N), 'prodFormats': 'GeoTIFF',
+                                                  'max': 50, 'offset': offset, 'outputFormat': 'JSON'}, timeout=75)
+                    r.raise_for_status(); j = r.json(); break
+                except Exception as e:
+                    log('topo: api attempt', attempt, repr(e)[:120]); time.sleep(6)
+            if j is None:
+                raise RuntimeError('product API did not answer')
+            got = j.get('items', []); items += got; offset += len(got)
+            if not got or offset >= int(j.get('total') or 0) or offset > 600:
+                break
+        for it in items:
+            href = it.get('downloadURL') or ''
+            if not href.lower().endswith('.tif'):
+                u = it.get('urls') or {}
+                href = u.get('GeoTIFF') or u.get('TIFF') or href
+            bb = it.get('boundingBox') or {}
+            try:
+                box = [float(bb['minX']), float(bb['minY']), float(bb['maxX']), float(bb['maxY'])]
+            except Exception:
+                continue
+            add(href, box, box[0] <= WALLAND[0] <= box[2] and box[1] <= WALLAND[1] <= box[3], it.get('title', ''))
+        log('topo: api sheets', len(maps))
+    except Exception as e:
+        log('topo: api unavailable,', repr(e)[:160])
+    if not maps:                                                      # 2) the public file store, listed by sheet name
+        import urllib.parse
+        base = 'https://prd-tnm.s3.amazonaws.com/'
+        for name in list(QUADS) + ['Knoxville', 'Mount Guyot', 'Loudon']:
+            try:
+                r = requests.get(base, params={'list-type': 2, 'prefix': 'StagedProducts/Maps/HistoricalTopo/GeoTIFF/TN/TN_%s_' % name, 'max-keys': 500}, timeout=60)
+                r.raise_for_status()
+                keys = re.findall(r'<Key>([^<]+_geo\.tif)</Key>', r.text)
+                log('topo: store', name, len(keys))
+                for k in keys:
+                    k = k.replace('&amp;', '&')
+                    href = base + urllib.parse.quote(k)
+                    sc = re.search(r'_(\d{4,7})_geo\.tif$', k)
+                    small = sc and int(sc.group(1)) >= 48000
+                    if name in QUADS and not small:
+                        add(href.replace('%20', ' '), QUADS[name], name == 'Kinzel Springs')
+                    elif small and name in ('Knoxville', 'Kinzel Springs', 'Maryville'):
+                        add(href.replace('%20', ' '), None, True)
+            except Exception as e:
+                log('topo: store', name, 'failed', repr(e)[:120])
     log('topo: usable sheets', len(maps), sorted({(m['year'], m['scale']) for m in maps}))
     if not maps:
         return []
     picks = []
-    small = sorted([m for m in maps if m['scale'] >= 48000 and m['has']], key=lambda m: m['year'])
+    small = sorted([m for m in maps if m['scale'] >= 48000 and m['has']], key=lambda m: (m['year'], m['scale']))
     if small:
         picks.append(('%d' % small[0]['year'], [small[0]]))
         later = [m for m in small if m['year'] >= small[0]['year'] + 25]
@@ -148,7 +173,7 @@ def collect_topo():
             used = []
             for m in sorted(sheets, key=lambda m: m['has']):          # the sheet holding Walland is laid last, on top
                 with tempfile.NamedTemporaryFile(suffix='.tif', delete=False) as tf:
-                    with requests.get(m['href'], stream=True, timeout=600) as rr:
+                    with requests.get(m['href'].replace(' ', '%20'), stream=True, timeout=600) as rr:
                         rr.raise_for_status()
                         for chunk in rr.iter_content(1 << 20):
                             tf.write(chunk)
