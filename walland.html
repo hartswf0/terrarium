@@ -50,7 +50,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);overflow:hi
 #dock{flex:none;background:#04100f;border-top:2px solid var(--teal);display:flex;flex-direction:column}
 #panel{height:142px;padding:8px 10px 6px;overflow:hidden;display:flex;flex-direction:column;gap:5px}
 #phead{display:flex;align-items:center;gap:6px;min-height:24px}
-#pstat{flex:1;min-width:0;color:var(--cream);font-size:10.5px;line-height:1.3}
+#pstat{flex:1;min-width:0;color:var(--cream);font-size:10.5px;line-height:13px;max-height:26px;overflow:hidden}
 #pacts{display:flex;gap:5px;flex:none}
 #pacts button{height:26px;padding:0 10px;border:1.5px solid var(--teal);background:transparent;color:var(--cream);font:italic 700 11px "Chakra Petch",sans-serif;letter-spacing:.08em;cursor:pointer}
 #body{flex:1;min-height:0;overflow:hidden;font-size:10px}
@@ -70,7 +70,11 @@ input[type=range]{flex:1;min-width:0;width:100%;-webkit-appearance:none;appearan
 input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--teal2)}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:24px;margin-top:-10px;background:var(--am);border:0}
 input[type=range]::-moz-range-track{height:4px;background:var(--teal2)}input[type=range]::-moz-range-thumb{width:18px;height:24px;background:var(--am);border:0;border-radius:0}
-#tabs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1.5px solid var(--teal2)}
+#tabs{display:grid;grid-template-columns:repeat(7,1fr);border-top:1.5px solid var(--teal2)}
+#fq{width:100%;height:28px;background:#051a18;border:1.5px solid var(--teal2);color:var(--cream);font:500 16px "IBM Plex Mono",monospace;padding:0 8px;border-radius:0;outline:0;-webkit-appearance:none;appearance:none}#fq:focus{border-color:var(--am)}
+.chips button[disabled]{opacity:.6}
+#fpin{position:absolute;left:0;top:0;width:18px;height:18px;margin:-9px 0 0 -9px;border:3px solid #fff;border-radius:50%;box-shadow:0 0 0 2px #04100f;display:none}
+#flab{position:absolute;left:0;top:0;display:none;background:#fff;color:#04100f;font-weight:700;font-size:10px;padding:2px 7px;white-space:nowrap}
 #tabs button{height:46px;border:0;border-right:1.5px solid var(--teal2);background:transparent;color:var(--cream);font:italic 700 12.5px "Chakra Petch",sans-serif;letter-spacing:.06em;cursor:pointer;padding:0}
 #tabs button:last-child{border-right:0}
 #tabs button.on{background:var(--am);color:#1b1200}
@@ -83,7 +87,7 @@ input[type=range]::-moz-range-track{height:4px;background:var(--teal2)}input[typ
   <div id="stage">
     <canvas id="gl"></canvas>
     <div id="labels"></div>
-    <div id="marks"><svg id="leader"><path id="tr0" fill="none" stroke="#04100f" stroke-width="6" stroke-linejoin="round"/><path id="tr1" fill="none" stroke="#5fd0ff" stroke-width="2.5" stroke-linejoin="round"/><circle id="trd" r="5" fill="#fff" stroke="#04100f" stroke-width="2" style="display:none"/><path id="pl0" fill="none" stroke="#04100f" stroke-width="6" stroke-linejoin="round"/><path id="pl1" fill="none" stroke="#ffd23a" stroke-width="2.5" stroke-linejoin="round"/><g id="plv"></g><path id="lead" fill="none" stroke="#ffb62e" stroke-width="1.5"/></svg><div class="pin" id="pin"></div>
+    <div id="marks"><svg id="leader"><path id="tr0" fill="none" stroke="#04100f" stroke-width="6" stroke-linejoin="round"/><path id="tr1" fill="none" stroke="#5fd0ff" stroke-width="2.5" stroke-linejoin="round"/><circle id="trd" r="5" fill="#fff" stroke="#04100f" stroke-width="2" style="display:none"/><path id="pl0" fill="none" stroke="#04100f" stroke-width="6" stroke-linejoin="round"/><path id="pl1" fill="none" stroke="#ffd23a" stroke-width="2.5" stroke-linejoin="round"/><g id="plv"></g><path id="lead" fill="none" stroke="#ffb62e" stroke-width="1.5"/></svg><div class="pin" id="pin"></div><div id="fpin"></div><div id="flab"></div>
       <div id="call"><h4 id="c-h">ELEVATION</h4><div id="c-b"></div></div></div>
     <svg id="cross" viewBox="0 0 26 26" fill="none" stroke="#f4eed6" stroke-width="1.5"><path d="M13 2v7M13 17v7M2 13h7M17 13h7"/></svg>
     <div class="ov" id="title"><i>WALLAND.</i><span>TN / SURVEY</span></div>
@@ -101,7 +105,7 @@ input[type=range]::-moz-range-track{height:4px;background:var(--teal2)}input[typ
   </div>
   <div id="dock">
     <div id="panel"><div id="phead"><span id="pstat"></span><span id="pacts"></span></div><div id="body"></div></div>
-    <div id="tabs"><button data-t="look">LOOK</button><button data-t="measure">MEASURE</button><button data-t="water">WATER</button><button data-t="time">TIME</button><button data-t="land">LAND</button><button data-t="map">MAP</button></div>
+    <div id="tabs"><button data-t="look">LOOK</button><button data-t="find">FIND</button><button data-t="measure">PATH</button><button data-t="water">WATER</button><button data-t="time">TIME</button><button data-t="land">LAND</button><button data-t="map">MAP</button></div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -164,7 +168,7 @@ var COVER = { 0: 'unclassified', 1: 'open water', 2: 'developed, open space', 3:
 var CLS_N = (function () { var n = new Array(16).fill(0); for (var i = 0; i < NC; i++) n[GRID[i] & 15]++; return n; })();
 
 /* --------------------------------------------------------------- texture */
-var L = { shade: true, contour: true, hydro: true, built: true, land: true, names: true, peaks: true, roads: true, bld: true, trees: true };
+var L = { shade: true, contour: true, hydro: true, built: true, land: true, names: true, peaks: true, roads: true, bld: true, trees: true, infra: true };
 var VIEW = 'facet', OV = { steep: false, low: false, level: 0, dim: false };
 var BAS = new Uint8Array(NC), basin = null;
 var tcv = document.createElement('canvas'); tcv.width = COLS; tcv.height = ROWS;
@@ -376,7 +380,7 @@ var RCLASS = { motorway: 0, motorway_link: 0, trunk: 0, trunk_link: 0, primary: 
 var RNAME = ['MAIN ROADS', 'CONNECTING ROADS', 'LOCAL ROADS', 'TRACKS AND PATHS'];
 function parseOSM(json) {
   var els = json && json.elements; if (!els || !els.length) throw new Error('no elements in this file');
-  var o = { roads: [], blds: [], pois: [], km: [0, 0, 0, 0], withHeight: 0, named: {} };
+  var o = { roads: [], blds: [], pois: [], km: [0, 0, 0, 0], withHeight: 0, named: {}, rn: {} };
   for (var i = 0; i < els.length; i++) {
     var e = els[i], tg = e.tags || {};
     if (e.type === 'node' && tg.name && e.lat != null) { var w = toXZ(e.lat, e.lon); if (Math.abs(w[0]) < WKM / 2 && Math.abs(w[1]) < HKM / 2 && (tg.amenity || tg.historic || tg.tourism)) o.pois.push({ name: tg.name, x: w[0], z: w[1], kind: tg.amenity || tg.historic || tg.tourism }); continue; }
@@ -390,7 +394,7 @@ function parseOSM(json) {
       if (tg.name && (tg.amenity || tg.building === 'school' || tg.building === 'church')) o.pois.push({ name: tg.name, x: pts[0][0], z: pts[0][1], kind: tg.amenity || tg.building });
     } else if (tg.highway && tg.highway in RCLASS) {
       var c = RCLASS[tg.highway], len = 0; for (k = 1; k < pts.length; k++) len += Math.hypot(pts[k][0] - pts[k - 1][0], pts[k][1] - pts[k - 1][1]);
-      o.km[c] += len; o.roads.push({ p: pts, c: c });
+      o.km[c] += len; o.roads.push({ p: pts, c: c }); var nm0 = tg.name || tg.ref; if (nm0) { var e0 = o.rn[nm0]; if (!e0 || len > e0.len) { var md = pts[pts.length >> 1]; o.rn[nm0] = { len: len, x: md[0], z: md[1] }; } }
       var nm = tg.ref || tg.name; if (nm && c <= 1) { var cur2 = o.named[nm]; if (!cur2 || len > cur2.len) { var mid = pts[pts.length >> 1]; o.named[nm] = { len: len, x: mid[0], z: mid[1] }; } }
     } else if (tg.amenity && tg.name) o.pois.push({ name: tg.name, x: pts[0][0], z: pts[0][1], kind: tg.amenity });
   }
@@ -444,7 +448,7 @@ function loadOSM(json, how) {
   Object.keys(o.named).sort(function (a, b) { return o.named[b].len - o.named[a].len; }).slice(0, 30).forEach(function (n) { extra.push({ name: n, x: o.named[n].x, z: o.named[n].z, k: 6 }); });
   o.pois.forEach(function (p) { if (seenN[p.name] || extra.length > 110) return; seenN[p.name] = 1; extra.push({ name: p.name, x: p.x, z: p.z, k: 5 }); });
   extra.forEach(function (p) { p.osm = true; p.km = Math.hypot(p.x - WAL[0], p.z - WAL[1]); p.m = elevAt(p.x, p.z); var el = document.createElement('div'); el.className = 'lab k' + p.k; el.textContent = p.name; labHost.appendChild(el); p.el = el; p.w = 0; PLACES.push(p); });
-  L.roads = L.bld = true; buildOSM(o);
+  L.roads = L.bld = true; buildOSM(o); reindex();
   osmMsg = how + ': ' + num(o.blds.length) + ' buildings, ' + (o.km[0] + o.km[1] + o.km[2]).toFixed(0) + ' km of roads, ' + o.pois.length + ' named places.';
 }
 var QBOX = '[bbox:35.65,-83.92,35.80,-83.70]';
@@ -513,7 +517,7 @@ function setView(v) {
   if (v === 'elev') { U.uCcol.value.setRGB(0.02, 0.07, 0.07); U.uInt.value = 20; } else if (v === 'land' || v === 'cover') { U.uCcol.value.setRGB(0.02, 0.1, 0.09); U.uInt.value = 40; } else { U.uCcol.value.setRGB(1, 0.72, 0.2); U.uInt.value = 40; }
   paint();
 }
-function setEx(v) { EX = v; mesh.scale.y = pts.scale.y = v; if (bldMesh) bldMesh.scale.y = v; if (roadMesh) roadMesh.scale.y = v; treeGroup.scale.y = v; flowPts.scale.y = v; dirty = true; }
+function setEx(v) { EX = v; mesh.scale.y = pts.scale.y = v; if (bldMesh) bldMesh.scale.y = v; if (roadMesh) roadMesh.scale.y = v; treeGroup.scale.y = v; flowPts.scale.y = v; infraGroup.scale.y = v; dirty = true; }
 function drawChart() {
   var cv = $('chart'); if (!cv || pathSamp.length < 2) return; var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = r.width * d; cv.height = r.height * d; var c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
   var S = pathSamp, lo = 1e9, hi = -1e9, i; for (i = 0; i < S.length; i++) { lo = Math.min(lo, S[i].m); hi = Math.max(hi, S[i].m); } var span = Math.max(40, hi - lo), Dk = S[S.length - 1].d, px = 34, w = r.width - px - 4, h = r.height - 12;
@@ -579,6 +583,7 @@ function waterTap(x, z) {
   trace = { pts: pts2, km: len, drop: start - last.m, edge: edge, toStream: hitStream, x: x, z: z, m: start, t: 0 };
   done.water = true; drawState(); save();
 }
+function reindex() { if (FIDX.length || NAMES) { var keep = found && found.n; buildIndex(); if (keep) found = FIDX.filter(function (f) { return f.n === keep; })[0] || null; if (tool === 'find') drawState(); } }
 function bldCells() { if (!OSM) return null; if (!BCELL || BCELL.n !== OSM.blds.length) { BCELL = new Int32Array(OSM.blds.length); for (var i = 0; i < OSM.blds.length; i++) BCELL[i] = cellOf(OSM.blds[i].p[0][0], OSM.blds[i].p[0][1]); BCELL.n = OSM.blds.length; } return BCELL; }
 function riseStats(lv) { var s = levelStats(lv), bc = bldCells(), n = 0; if (bc) for (var i = 0; i < bc.length; i++) { var h = HAND8[bc[i]]; if (h !== 255 && h * 0.5 <= lv) n++; } s.blds = bc ? n : null; return s; }
 
@@ -604,6 +609,73 @@ function showCover(y) {
   CY = unrleN(c.grids[y]); CB = unrleN(c.grids[c.years[0]]); coverYear = +y; $('when').textContent = y + ' LAND COVER'; $('when').style.display = 'block'; setView('cover'); drawState();
 }
 function coverChange() { var dev = 0, tree = 0, d0 = 0, d1 = 0; for (var i = 0; i < NC; i++) { if (CB[i] === 1) d0++; if (CY[i] === 1) d1++; if (CY[i] === 1 && CB[i] !== 1) dev++; if (CB[i] === 4 && CY[i] !== 4) tree++; } return { dev: dev * CELL_KM2, tree: tree * CELL_KM2, d0: d0 * CELL_KM2, d1: d1 * CELL_KM2 }; }
+
+/* ------------------------------------------------------------------- find */
+var NAMES = null, FIDX = [], fq = '', fcls = 'ALL', found = null, infraGroup = new THREE.Group(); scene.add(infraGroup);
+var GROUPS = [['PLACES', /populated|locale|civil|census/i], ['HIGH GROUND', /summit|ridge|gap|range|cliff|pillar|slope|arch/i], ['SCHOOLS', /school|learning|college|education/i], ['CHURCHES', /church|worship|religio/i], ['CEMETERIES', /cemeter|grave/i],
+  ['WATER', /stream|spring|falls|lake|reservoir|rapids|bend|river|canal|channel|island|water|swamp/i], ['VALLEYS', /valley|basin|flat|bench|woods|plain/i], ['PARKS', /park|forest|reserve|trail|camp|recreation|picnic|viewpoint/i],
+  ['INFRASTRUCTURE', /bridge|dam|tower|power|substation|tunnel|airport|post_office|fire|police|hospital|government|utility|pipeline|plant|weir|crossing|mast|community|library/i]];
+function groupOf(cls, fallback) { for (var i = 0; i < GROUPS.length; i++) if (GROUPS[i][1].test(cls)) return GROUPS[i][0]; return fallback; }
+function nice(s) { return String(s || '').replace(/_/g, ' ').toLowerCase(); }
+function buildIndex() {
+  FIDX = []; var seen = {};
+  function add(n, cls, x, z, g, off) { if (!n) return; var key = n.toLowerCase() + '|' + Math.round(x * 3) + '|' + Math.round(z * 3); if (seen[key]) return; seen[key] = 1; FIDX.push({ n: n, c: nice(cls), g: g, x: x, z: z, off: !!off, km: Math.hypot(x - WAL[0], z - WAL[1]) }); }
+  var i, p;
+  if (NAMES) {
+    for (i = 0; i < NAMES.names.length; i++) { var a = NAMES.names[i]; p = toXZ(a[2], a[3]); add(a[0], a[1], p[0], p[1], groupOf(a[1], 'OTHER')); }
+    for (i = 0; i < (NAMES.water || []).length; i++) { var w = NAMES.water[i]; p = toXZ(w[2], w[3]); add(w[0], w[1], p[0], p[1], 'WATER'); }
+    for (i = 0; i < ((NAMES.infra || {}).pts || []).length; i++) { var f = NAMES.infra.pts[i]; p = toXZ(f[2], f[3]); if (f[0]) add(f[0], f[1], p[0], p[1], 'INFRASTRUCTURE'); }
+    for (i = 0; i < (NAMES.off || []).length; i++) { var o = NAMES.off[i]; if (o[1] !== 'Populated Place') continue; p = toXZ(o[2], o[3]); add(o[0], o[1], p[0], p[1], 'OFF MAP', true); }
+  } else PLACES.forEach(function (q) { if (q.town) add(q.name, 'populated place', q.x, q.z, 'PLACES'); });
+  if (OSM) {
+    for (i = 0; i < OSM.pois.length; i++) { var s = OSM.pois[i]; add(s.name, s.kind, s.x, s.z, groupOf(s.kind, 'BUSINESS')); }
+    for (var rn in (OSM.rn || {})) add(rn, 'road', OSM.rn[rn].x, OSM.rn[rn].z, 'ROADS');
+  }
+  FIDX.sort(function (a, b) { return a.km - b.km; });
+}
+function findResults() {
+  var q = fq.trim().toLowerCase(), out = [];
+  for (var i = 0; i < FIDX.length; i++) { var f = FIDX[i]; if (fcls !== 'ALL' && f.g !== fcls) continue; if (q && f.n.toLowerCase().indexOf(q) < 0) continue; out.push(f); }
+  function rank(f) { var n = f.n.toLowerCase(); return n === q ? 0 : n.indexOf(q) === 0 ? 1 : 2; }
+  if (q) out.sort(function (a, b) { return rank(a) - rank(b) || a.km - b.km; });
+  return out;
+}
+function resultChips() { var r = findResults(), h = r.slice(0, 40).map(function (f) { return '<button data-i="' + FIDX.indexOf(f) + '"' + (found === f ? ' class="on"' : '') + '>' + f.n.replace(/</g, '&lt;') + '</button>'; }).join(''); return h + (r.length > 40 ? '<button disabled>+' + (r.length - 40) + ' more · type to narrow</button>' : '') || '<button disabled>nothing by that name</button>'; }
+function edgeInfo(f) {
+  var dx = Math.max(Math.abs(f.x) - WKM / 2, 0), dz = Math.max(Math.abs(f.z) - HKM / 2, 0), brg = (Math.atan2(f.x - WAL[0], -(f.z - WAL[1])) * 180 / Math.PI + 360) % 360;
+  return { edge: Math.hypot(dx, dz), brg: brg, dir: ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(brg / 45) % 8] };
+}
+function goFound(f) {
+  found = f; setOrbit(false);
+  if (f.off) { var e = edgeInfo(f); T.x = Math.max(-WKM / 2, Math.min(WKM / 2, f.x)); T.z = Math.max(-HKM / 2, Math.min(HKM / 2, f.z)); T.az = -e.brg * Math.PI / 180 + Math.round((V.az + e.brg * Math.PI / 180) / (2 * Math.PI)) * 2 * Math.PI; T.pol = 1.2; T.dist = 9; }
+  else { T.x = f.x; T.z = f.z; T.dist = Math.min(T.dist, 3.4); if (T.pol < 0.5) T.pol = 0.98; }
+  clampView(T); drawState(); save();
+}
+function buildInfra() {
+  while (infraGroup.children.length) { var c = infraGroup.children.pop(); c.geometry.dispose(); }
+  if (!NAMES || !NAMES.infra) return; var lp = [], pp = [], i, k;
+  for (i = 0; i < NAMES.infra.lines.length; i++) { var ln = NAMES.infra.lines[i].p; for (k = 1; k < ln.length; k++) { var a = toXZ(ln[k - 1][1], ln[k - 1][0]), b = toXZ(ln[k][1], ln[k][0]); if (Math.abs(a[0]) > WKM / 2 || Math.abs(a[1]) > HKM / 2 || Math.abs(b[0]) > WKM / 2 || Math.abs(b[1]) > HKM / 2) continue; lp.push(a[0], elevAt(a[0], a[1]) / 1000 + 0.012, a[1], b[0], elevAt(b[0], b[1]) / 1000 + 0.012, b[1]); } }
+  for (i = 0; i < NAMES.infra.pts.length; i++) { var q = toXZ(NAMES.infra.pts[i][2], NAMES.infra.pts[i][3]); pp.push(q[0], elevAt(q[0], q[1]) / 1000 + 0.008, q[1]); }
+  var g1 = new THREE.BufferGeometry(); g1.setAttribute('position', new THREE.Float32BufferAttribute(lp, 3)); var l1 = new THREE.LineSegments(g1, new THREE.LineBasicMaterial({ color: 0xff7ab8 })); l1.frustumCulled = false; infraGroup.add(l1);
+  var g2 = new THREE.BufferGeometry(); g2.setAttribute('position', new THREE.Float32BufferAttribute(pp, 3)); var p2 = new THREE.Points(g2, new THREE.PointsMaterial({ color: 0xff7ab8, size: 5, sizeAttenuation: false })); p2.frustumCulled = false; infraGroup.add(p2);
+  infraGroup.scale.y = EX; infraGroup.visible = L.infra; dirty = true;
+}
+function nameSummits() {                                                // give the computed summits their surveyed names, add the ones the search missed
+  if (!NAMES) return; var extra = [];
+  NAMES.names.forEach(function (a) {
+    if (!/^(summit|ridge|gap|range)$/i.test(a[1])) return; if (PLACES.some(function (q) { return q.name.toLowerCase() === a[0].toLowerCase(); })) return; var p = toXZ(a[2], a[3]), best = null, bd = 0.6;
+    if (/summit/i.test(a[1])) PLACES.forEach(function (q) { if (!q.peak || q.named) return; var d = Math.hypot(q.x - p[0], q.z - p[1]); if (d < bd) { bd = d; best = q; } });
+    if (best) { best.named = true; best.el.textContent = a[0] + ' · ' + best.name; best.w = 0; }
+    else extra.push({ name: a[0] + (/summit/i.test(a[1]) ? ' · ' + num(elevAt(p[0], p[1]) * FT) + ' ft' : ''), x: p[0], z: p[1], k: 4, peak: true, named: true, gn: true });
+  });
+  extra.forEach(function (q) { q.km = Math.hypot(q.x - WAL[0], q.z - WAL[1]); q.m = elevAt(q.x, q.z); var el = document.createElement('div'); el.className = 'lab k4'; el.textContent = q.name; labHost.appendChild(el); q.el = el; q.w = 0; PLACES.push(q); });
+  PLACES.sort(function (a, b) { return (b.k === 1) - (a.k === 1) || (!!b.named) - (!!a.named) || a.km - b.km; });
+}
+function bootNames() {
+  function got(n) { if (!n || !n.names) return; NAMES = n; buildIndex(); nameSummits(); buildInfra(); if (tool === 'find') drawState(); dirty = true; }
+  if (DATA.names) { got(DATA.names); return; }
+  fetch('data/walland-names.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(got).catch(function () {});
+}
 
 /* ----------------------------------------------------------------- panels */
 function report() {
@@ -654,6 +726,24 @@ var PANELS = {
       $('tchips').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.now) { showNow(); drawState(); } else if (b.dataset.l) showLayer(HIST.layers[+b.dataset.l]); else if (b.dataset.y) showCover(b.dataset.y); };
       var on = $('tchips').querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } };
   },
+  find: function () {
+    if (!FIDX.length) buildIndex();
+    var counts = {}; FIDX.forEach(function (f) { counts[f.g] = (counts[f.g] || 0) + 1; });
+    var order = ['ALL', 'PLACES', 'HIGH GROUND', 'WATER', 'SCHOOLS', 'CHURCHES', 'CEMETERIES', 'ROADS', 'INFRASTRUCTURE', 'PARKS', 'VALLEYS', 'BUSINESS', 'OTHER', 'OFF MAP'].filter(function (g) { return g === 'ALL' || counts[g]; });
+    var stat = num(FIDX.length) + ' named things. Type a name or pick a kind.', acts = [];
+    if (found) { acts.push(act('CLEAR', function () { found = null; drawState(); save(); }));
+      if (found.off) { var e = edgeInfo(found); stat = found.n + ' is off this map, ' + e.edge.toFixed(1) + ' km past the ' + e.dir + ' edge. The view now faces it.'; }
+      else stat = found.n + ' · ' + found.c + ' · ' + num(elevAt(found.x, found.z) * FT) + ' ft · ' + found.km.toFixed(1) + ' km from Walland'; }
+    return { stat: stat, acts: acts,
+      body: '<input id="fq" type="search" placeholder="Name" autocomplete="off" autocapitalize="off" spellcheck="false" value="' + fq.replace(/"/g, '&quot;') + '" aria-label="search names">' +
+        '<div class="chips" id="fcl" style="margin-top:5px">' + order.map(function (g) { return '<button data-g="' + g + '"' + (fcls === g ? ' class="on"' : '') + '>' + g + (g === 'ALL' ? '' : ' ' + counts[g]) + '</button>'; }).join('') + '</div><div class="chips" id="fres" style="margin-top:5px">' + resultChips() + '</div>',
+      after: function () {
+        $('fq').oninput = function () { fq = this.value; $('fres').innerHTML = resultChips(); $('fres').scrollLeft = 0; };
+        $('fq').onkeydown = function (e) { if (e.key === 'Enter') { this.blur(); var r = findResults(); if (r.length === 1) goFound(r[0]); } };
+        $('fcl').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; fcls = b.dataset.g; Array.prototype.forEach.call(this.children, function (c) { c.classList.toggle('on', c === b); }); $('fres').innerHTML = resultChips(); $('fres').scrollLeft = 0; };
+        $('fres').onclick = function (e) { var b = e.target.closest('button'); if (b && b.dataset.i) goFound(FIDX[+b.dataset.i]); };
+      } };
+  },
   land: function () {
     var f = CLS_N[7] + CLS_N[8] + CLS_N[9], p = CLS_N[12] + CLS_N[13], g = CLS_N[10] + CLS_N[11]; function pc(n) { return (n / NC * 100).toFixed(1) + '%'; }
     return { stat: OSM ? num(OSM.blds.length) + ' buildings · ' + num(OSM.km[0] + OSM.km[1] + OSM.km[2]) + ' km of roads' : 'Land cover of the mapped ground.',
@@ -662,12 +752,13 @@ var PANELS = {
       after: function () { $('lchips').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.s) { OV.steep = !OV.steep; paint(); } else { if (dated || coverYear != null) showNow(); setView(b.dataset.v); } drawState(); save(); }; } };
   },
   map: function () {
-    var items = [['contour', 'CONTOURS'], ['hydro', 'WATER'], ['roads', 'ROADS'], ['bld', 'BUILDINGS'], ['trees', 'TREES'], ['built', 'BUILT LAND'], ['land', 'FIELDS'], ['names', 'NAMES'], ['peaks', 'SUMMITS'], ['shade', 'SHADE']];
+    var items = [['contour', 'CONTOURS'], ['hydro', 'WATER'], ['roads', 'ROADS'], ['bld', 'BUILDINGS'], ['trees', 'TREES'], ['built', 'BUILT LAND'], ['land', 'FIELDS'], ['names', 'NAMES'], ['peaks', 'SUMMITS'], ['infra', 'UTILITIES']];
+    if (!NAMES || !NAMES.infra || !(NAMES.infra.lines.length + NAMES.infra.pts.length)) items = items.filter(function (i) { return i[0] !== 'infra'; });
     if (!OSM) items = items.filter(function (i) { return i[0] !== 'roads' && i[0] !== 'bld'; });
     return { stat: 'What is drawn.', acts: OSM ? [] : [act('LOAD ROADS + BUILDINGS', osmCard)],
       body: '<div class="tg" id="tg">' + items.map(function (i) { return '<button data-k="' + i[0] + '"' + (L[i[0]] ? ' class="on"' : '') + '>' + i[1] + '</button>'; }).join('') + '</div><div class="sl" style="margin-top:5px"><span id="ext">RELIEF ×' + EX.toFixed(1) + '</span><input id="ex" type="range" min="1" max="4" step="0.1" value="' + EX + '" aria-label="vertical exaggeration"></div>',
       after: function () {
-        $('tg').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k; L[k] = !L[k]; U.uContour.value = L.contour ? 1 : 0; if (OSM && (k === 'roads' || k === 'bld')) buildOSM(OSM); treeKey = ''; paint(); drawState(); save(); };
+        $('tg').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k; L[k] = !L[k]; U.uContour.value = L.contour ? 1 : 0; if (OSM && (k === 'roads' || k === 'bld')) buildOSM(OSM); infraGroup.visible = L.infra; treeKey = ''; paint(); drawState(); save(); };
         $('ex').oninput = function () { setEx(+this.value); $('ext').textContent = 'RELIEF ×' + EX.toFixed(1); }; $('ex').onchange = save; } };
   }
 };
@@ -726,6 +817,9 @@ function hud() {
   var kmPerPx = 2 * V.dist * Math.tan(cam.fov * Math.PI / 360) / H, steps = [0.1, 0.2, 0.5, 1, 2, 5, 10], s = steps[0]; for (var i = 0; i < steps.length; i++) if (steps[i] / kmPerPx <= 110) s = steps[i];
   $('bar').style.width = Math.round(s / kmPerPx) + 'px'; $('bart').textContent = s < 1 ? (s * 1000) + ' m' : s + ' km';
   $('needle').setAttribute('transform', 'rotate(' + (V.az * 180 / Math.PI).toFixed(1) + ')');
+  var fp = $('fpin'), fl = $('flab');
+  if (found && !found.off) { var fpz = project(found.x, found.z, elevAt(found.x, found.z)); if (fpz.ok && fpz.x > 0 && fpz.x < W && fpz.y > 0 && fpz.y < H) { fp.style.display = fl.style.display = 'block'; fp.style.transform = 'translate(' + fpz.x.toFixed(1) + 'px,' + fpz.y.toFixed(1) + 'px)'; fl.textContent = found.n; fl.style.transform = 'translate(' + Math.max(4, Math.min(W - fl.offsetWidth - 4, fpz.x - fl.offsetWidth / 2)).toFixed(1) + 'px,' + (fpz.y - 34).toFixed(1) + 'px)'; } else fp.style.display = fl.style.display = 'none'; }
+  else fp.style.display = fl.style.display = 'none';
   var mk = tool === 'look' ? insp : (tool === 'water' ? trace : null), pin = $('pin'), call = $('call'), lead = $('lead');
   if (mk) {
     var p = project(mk.x, mk.z, mk.m);
@@ -754,8 +848,8 @@ function frame(now) {
 }
 resize(); restored = restore(); setEx(EX); setView(VIEW); setTool(tool);
 if (restored) hint('Restored your last session.', 'RESET', reset); else hint('Drag to turn · pinch to zoom · two fingers to move');
-frame(); bootWorld(); bootHistory();
-window.WALLAND = { tool: setTool, tap: function (lat, lon) { var p = toXZ(lat, lon); tapAt(p[0], p[1]); }, osm: function () { return OSM && { b: OSM.blds.length, km: OSM.km }; }, hist: function () { return HIST; }, layer: function (i) { showLayer(HIST.layers[i]); }, cover: showCover,
+frame(); bootWorld(); bootHistory(); bootNames();
+window.WALLAND = { tool: setTool, tap: function (lat, lon) { var p = toXZ(lat, lon); tapAt(p[0], p[1]); }, osm: function () { return OSM && { b: OSM.blds.length, km: OSM.km }; }, hist: function () { return HIST; }, names: function () { return NAMES && { n: NAMES.names.length, idx: FIDX.length }; }, find: function (q) { fq = q; fcls = 'ALL'; var r = findResults(); if (r[0]) goFound(r[0]); return r.slice(0, 6).map(function (f) { return f.n + ' [' + f.g + '] ' + f.km.toFixed(1); }); }, found: function () { return found && { n: found.n, off: found.off }; }, layer: function (i) { showLayer(HIST.layers[i]); }, cover: showCover,
   get trace() { return trace && { km: trace.km, drop: trace.drop, edge: trace.edge }; }, get basin() { return basin; }, get insp() { return insp; }, pathStats: pathStats, trees: function () { return [cones.count, balls.count]; }, view: V, target: T, state: function () { return { tool: tool, dated: dated && dated.id, coverYear: coverYear }; } };
 })();
 </script>
