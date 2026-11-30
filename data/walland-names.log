@@ -1,0 +1,9 @@
+gnis: listing StagedProducts/GeographicNames/DomesticNames/ TN files ['StagedProducts/GeographicNames/DomesticNames/DomesticNames_TN_Text.zip']
+gnis: file StagedProducts/GeographicNames/DomesticNames/DomesticNames_TN_Text.zip Text/DomesticNames_TN.txt 33408 rows; columns ['feature_id', 'feature_name', 'feature_class', 'state_name', 'state_numeric', 'county_name', 'county_numeric', 'map_name', 'date_created', 'date_edited', 'bgn_type', 'bgn_authority', 'bgn_date', 'prim_lat_dms', 'prim_long_dms', 'prim_lat_dec', 'prim_long_dec', 'source_lat_dms', 'source_long_dms', 'source_lat_dec']
+gnis: inside 219 {'Ridge': 14, 'Stream': 71, 'Reservoir': 2, 'Valley': 36, 'Summit': 26, 'Gap': 15, 'Populated Place': 34, 'Island': 2, 'Flat': 3, 'Cliff': 2, 'Spring': 5, 'Bend': 1, 'Crossing': 2, 'Military': 1, 'Census': 3, 'Civil': 2}
+gnis: outside within 45 km 900
+gnis done in 0s
+infra: points 88 lines 5 {'bridge': 57, 'milestone': 9, 'mobile_phone_tower': 6, 'power_line': 5, 'transformer': 4, 'dam': 3, 'information': 3, 'substation': 2, 'parking': 1, 'water_tower': 1, 'camp_site': 1, 'helipad': 1, 'viewpoint': 1}
+infra done in 2s
+water: named 28
+water done in 1s
