@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:ital,wght@1,600;1,700&family=IBM+Plex+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#04100f;--ink:#041513;--teal:#19c9b5;--teal2:#0c6f66;--cream:#f4eed6;--am:#ffb62e;--mag:#ff4f9a;--blue:#3bbcff;--txt:#bfe9e1;--mut:#5d9c93}
+:root{--bg:#04100f;--teal:#19c9b5;--teal2:#0c6f66;--cream:#f4eed6;--am:#ffb62e;--mag:#ff4f9a;--txt:#bfe9e1;--mut:#5d9c93}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);overflow:hidden;font:500 10.5px/1.35 "IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
 #app{position:fixed;inset:0;display:flex;flex-direction:column;height:100dvh}
@@ -18,89 +18,64 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--txt);overflow:hi
 .lab::after{content:"";position:absolute;left:50%;bottom:0;width:1px;height:10px;background:currentColor;opacity:.7}
 .lab.k1{font-weight:700;font-size:11px;letter-spacing:.16em}.lab.k3{font-style:italic;color:#7fe9dc}
 .lab.k4{color:var(--am);padding-left:12px}.lab.k4::before{content:"";position:absolute;left:0;top:2px;border-left:4px solid transparent;border-right:4px solid transparent;border-bottom:7px solid var(--am)}
+.lab.k5{color:var(--am);font-size:8.5px}.lab.k6{font-size:8.5px;font-style:italic;opacity:.9}
 .ov{position:absolute;z-index:2}
-#title{left:16px;top:12px;pointer-events:none}
-#title i{display:block;font:italic 700 34px/0.95 "Chakra Petch",sans-serif;color:var(--cream);letter-spacing:.01em}
-#title span{display:block;margin-top:5px;font:italic 600 11px/1 "Chakra Petch",sans-serif;letter-spacing:.42em;color:var(--teal)}
-#read{right:14px;top:14px;text-align:right;font-size:9px;color:var(--am);pointer-events:none;line-height:1.5}
-#side{right:12px;top:64px;display:flex;flex-direction:column;gap:5px}
-#side button{width:32px;height:32px;border:1.5px solid var(--teal);background:rgba(3,18,17,.75);color:var(--cream);font:700 12px "IBM Plex Mono",monospace;padding:0;display:grid;place-items:center;cursor:pointer}
+#title{left:14px;top:10px;pointer-events:none}
+#title i{display:block;font:italic 700 26px/0.95 "Chakra Petch",sans-serif;color:var(--cream)}
+#title span{display:block;margin-top:4px;font:italic 600 9px/1 "Chakra Petch",sans-serif;letter-spacing:.4em;color:var(--teal)}
+#read{right:12px;top:12px;text-align:right;font-size:9px;color:var(--am);pointer-events:none;line-height:1.5;text-shadow:0 0 4px #000}
+#side{right:10px;top:52px;display:flex;flex-direction:column;gap:5px}
+#side button{width:34px;height:34px;border:1.5px solid var(--teal);background:rgba(3,18,17,.78);color:var(--cream);font:700 12px "IBM Plex Mono",monospace;padding:0;display:grid;place-items:center;cursor:pointer}
 #side svg{width:15px;height:15px;fill:none;stroke:var(--cream);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-#side button.on{background:var(--am);border-color:var(--am);color:#1b1200}#side button.on svg{stroke:#1b1200}
-.br{position:absolute;width:22px;height:22px;border:2px solid var(--cream);pointer-events:none;opacity:.9}
-#b1{left:14px;top:74px;border-right:0;border-bottom:0}#b2{right:52px;top:74px;border-left:0;border-bottom:0}
-#b3{left:14px;bottom:26px;border-right:0;border-top:0}#b4{right:14px;bottom:26px;border-left:0;border-top:0}
-#cross{position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;pointer-events:none}
-#sbar{left:0;right:0;bottom:9px;text-align:center;pointer-events:none;font-size:8.5px;color:var(--cream)}
+#side button.on{background:var(--am);border-color:var(--am);color:#1b1200}
+#cross{position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;pointer-events:none}
+#sbar{left:14px;bottom:9px;pointer-events:none;font-size:8.5px;color:var(--cream);text-shadow:0 0 4px #000}
 #bar{display:inline-block;height:5px;border:1.5px solid var(--cream);border-top:0;vertical-align:middle;margin-right:6px}
+#hint{left:0;right:0;bottom:30px;text-align:center;font-size:9.5px;color:var(--cream);text-shadow:0 0 4px #000,0 0 8px #000;transition:opacity .5s}
+#hint button{font:inherit;color:#1b1200;background:var(--am);border:0;padding:3px 9px;margin-left:8px;cursor:pointer;font-weight:700}
+#when{left:14px;top:58px;background:var(--am);color:#1b1200;font:italic 700 13px/20px "Chakra Petch",sans-serif;padding:0 14px 0 8px;letter-spacing:.06em;display:none;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 .pin{position:absolute;left:0;top:0;width:12px;height:12px;margin:-6px 0 0 -6px;border:3px solid var(--am);background:#1b1200;display:none}
 #call{position:absolute;left:0;top:0;display:none;min-width:150px;background:rgba(4,18,16,.94);border:1.5px solid var(--am);padding:6px 8px 7px;font-size:9.5px;
   clip-path:polygon(8px 0,calc(100% - 8px) 0,100% 8px,100% calc(100% - 8px),calc(100% - 8px) 100%,8px 100%,0 calc(100% - 8px),0 8px)}
 #call h4{margin:0 0 4px;display:inline-block;background:var(--am);color:#1b1200;font:italic 700 12px "Chakra Petch",sans-serif;letter-spacing:.06em;padding:1px 12px 1px 6px;clip-path:polygon(0 0,100% 0,calc(100% - 8px) 100%,0 100%)}
 #call div{display:grid;grid-template-columns:auto 1fr;gap:0 8px}#call span{color:var(--mut)}#call b{font-weight:500;color:var(--cream);text-align:right}
 #leader{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#card{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px;background:rgba(3,12,11,.86);text-align:center;overflow:auto}
+#card{position:absolute;inset:0;z-index:5;display:none;flex-direction:column;justify-content:center;align-items:center;padding:20px;background:rgba(3,12,11,.9);text-align:center;overflow:auto}
 #card.on{display:flex}
-#card h1{margin:0;font:italic 700 54px/0.95 "Chakra Petch",sans-serif;color:var(--cream)}
-#card h2{margin:6px 0 14px;font:italic 600 13px "Chakra Petch",sans-serif;letter-spacing:.44em;color:var(--teal)}
-#card p{margin:5px 0;max-width:330px;color:var(--txt)}
+#card p{margin:5px 0;max-width:330px}
 #card .big{font:italic 700 22px "Chakra Petch",sans-serif;color:var(--am);letter-spacing:.08em}
-#card svg.ctx{width:min(340px,92%);height:auto;margin:8px 0}
-#card ul{list-style:none;margin:8px 0;padding:0;text-align:left;min-width:230px}
-#card li{padding:3px 0 3px 22px;position:relative;color:var(--mut)}
-#card li::before{content:"";position:absolute;left:0;top:5px;width:11px;height:11px;border:1.5px solid var(--teal2)}
-#card li.y{color:var(--cream)}#card li.y::before{background:var(--teal);border-color:var(--teal);box-shadow:inset 0 0 0 2px #04100f}
-#card pre{text-align:left;font:inherit;font-size:9.5px;background:#031412;border:1px solid var(--teal2);padding:8px;max-width:340px;white-space:pre-wrap;margin:8px 0 0;color:var(--cream)}
-#card.fault{background:repeating-linear-gradient(0deg,rgba(60,6,20,.92) 0 3px,rgba(40,4,14,.92) 3px 6px)}#card.fault .big{color:#ff6a5a;font-size:30px}
-#flow{position:absolute;inset:0;z-index:6;display:none;background:rgba(3,12,11,.96);padding:12px;overflow:auto}
-#flow.on{display:block}
-#flow h3{margin:0 0 8px;font:italic 700 15px "Chakra Petch",sans-serif;color:var(--am);letter-spacing:.08em;display:flex;justify-content:space-between;align-items:center}
-#fgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px}
-#fgrid button{height:54px;border:1.5px solid var(--teal2);background:#051a18;color:var(--cream);text-align:left;padding:5px 6px;font:500 8.5px "IBM Plex Mono",monospace;letter-spacing:.02em;cursor:pointer;position:relative;overflow:hidden}
-#fgrid button b{display:block;font:italic 700 15px "Chakra Petch",sans-serif;color:var(--teal)}
-#fgrid button.cur{border-color:var(--am)}#fgrid button.cur b{color:var(--am)}
-#fgrid button.seen::after{content:"";position:absolute;right:5px;top:6px;width:6px;height:6px;background:var(--teal)}
-#fgrid button.lock{opacity:.5}
-#dock{flex:none;background:#04100f;border-top:2px solid var(--teal);padding:8px 10px 10px;display:flex;flex-direction:column;gap:7px}
-#shead{display:flex;align-items:center;gap:7px}
-#shead .n{font:italic 700 20px/1 "Chakra Petch",sans-serif;color:var(--teal)}
-#shead .nm{flex:1;min-width:0;background:var(--cream);color:#0c1a18;font:italic 700 14px/22px "Chakra Petch",sans-serif;letter-spacing:.05em;padding:0 16px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;clip-path:polygon(0 0,100% 0,calc(100% - 12px) 100%,0 100%)}
-#shead .tag{background:var(--am);color:#1b1200;font:italic 700 10px/18px "Chakra Petch",sans-serif;padding:0 9px;letter-spacing:.06em;clip-path:polygon(6px 0,100% 0,calc(100% - 6px) 100%,0 100%)}
-#shead .tag.risk,#shead .tag.fault{background:var(--mag);color:#fff}
-#shead button{flex:none;width:30px;height:24px;border:1.5px solid var(--teal);background:transparent;color:var(--cream);font:700 11px "IBM Plex Mono",monospace;padding:0;cursor:pointer}
-#shead button#b-flow{width:auto;padding:0 7px;font-size:9px;letter-spacing:.1em}
-#body{height:128px;overflow:hidden;font-size:10px}
-#body .g2{display:grid;grid-template-columns:1fr 1fr;gap:3px 10px}
-#body .kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-content:start}#body .kv span{color:var(--mut)}#body .kv b{font-weight:500;color:var(--cream);text-align:right}
-#body p{margin:0 0 5px}#body .note{color:var(--mut);font-size:9px}
-#body .chips{display:flex;gap:4px;flex-wrap:wrap}
-#body .chips button,.ck{border:1.5px solid var(--teal2);background:#051a18;color:var(--txt);font:500 9.5px "IBM Plex Mono",monospace;padding:0 8px;height:28px;cursor:pointer;letter-spacing:.06em}
-#body .chips button.on{background:var(--teal);border-color:var(--teal);color:#03211d;font-weight:700}
-.cks{display:grid;grid-template-columns:1fr 1fr;gap:4px}
-.ck{display:flex;align-items:center;gap:7px;text-align:left;width:100%}
-.cks .ck{height:22px;font-size:9px}.cks{gap:3px 4px}
-.ck i{flex:none;width:11px;height:11px;border:1.5px solid var(--teal)}.ck.on i{background:var(--teal);box-shadow:inset 0 0 0 2px #051a18}
-.ck.no{opacity:.45;border-style:dashed}.ck.no i{border-style:dashed}
-.bar{display:grid;grid-template-columns:104px 1fr 62px;gap:6px;align-items:center;height:13px;line-height:13px}
-.bar u{display:block;height:7px;background:#0a2a27;position:relative;text-decoration:none}.bar u s{position:absolute;left:0;top:0;bottom:0;background:var(--teal)}
-.bar b{font-weight:500;color:var(--cream);text-align:right;white-space:nowrap}.bar span{color:var(--mut);white-space:nowrap;overflow:hidden}
-#chart{width:100%;height:74px;display:block}
-input[type=range]{width:100%;-webkit-appearance:none;appearance:none;height:26px;background:transparent;margin:0}
-input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--teal2)}
-input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:22px;margin-top:-9px;background:var(--am);border:0}
-input[type=range]::-moz-range-track{height:4px;background:var(--teal2)}input[type=range]::-moz-range-thumb{width:16px;height:22px;background:var(--am);border:0;border-radius:0}
-#acts{display:flex;gap:10px}
-.btn{flex:1;height:44px;border:0;cursor:pointer;position:relative;background:var(--teal);color:var(--cream);font:italic 700 17px "Chakra Petch",sans-serif;letter-spacing:.1em;
-  clip-path:polygon(11px 0,calc(100% - 11px) 0,100% 11px,100% calc(100% - 11px),calc(100% - 11px) 100%,11px 100%,0 calc(100% - 11px),0 11px)}
-.btn::before{content:"";position:absolute;inset:2px;background:#04100f;clip-path:inherit;z-index:0}
-.btn span{position:relative;z-index:1}
-.btn.pri{background:var(--am);color:#1b1200}.btn.pri::before{display:none}
-.btn[disabled]{opacity:.35}
-#card button.cb,#card a.cb,#card label.cb{display:block;width:min(300px,100%);margin:6px auto 0;height:40px;line-height:37px;border:1.5px solid var(--teal);background:#051a18;color:var(--cream);font:italic 700 14px/37px "Chakra Petch",sans-serif;letter-spacing:.08em;text-decoration:none;cursor:pointer;text-align:center}
+#card.fault .big{color:#ff6a5a}
+#card .cb{display:block;width:min(300px,100%);margin:6px auto 0;height:40px;border:1.5px solid var(--teal);background:#051a18;color:var(--cream);font:italic 700 14px/37px "Chakra Petch",sans-serif;letter-spacing:.08em;text-decoration:none;cursor:pointer;text-align:center}
 #card .cb.pri{background:var(--am);border-color:var(--am);color:#1b1200}
-.lab.k5{color:var(--am);font-size:8.5px}.lab.k6{color:#f4eed6;font-size:8.5px;font-style:italic;opacity:.9}
+#dock{flex:none;background:#04100f;border-top:2px solid var(--teal);display:flex;flex-direction:column}
+#panel{height:142px;padding:8px 10px 6px;overflow:hidden;display:flex;flex-direction:column;gap:5px}
+#phead{display:flex;align-items:center;gap:6px;min-height:24px}
+#pstat{flex:1;min-width:0;color:var(--cream);font-size:10.5px;line-height:1.3}
+#pacts{display:flex;gap:5px;flex:none}
+#pacts button{height:26px;padding:0 10px;border:1.5px solid var(--teal);background:transparent;color:var(--cream);font:italic 700 11px "Chakra Petch",sans-serif;letter-spacing:.08em;cursor:pointer}
+#body{flex:1;min-height:0;overflow:hidden;font-size:10px}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:1px 10px;align-content:start}.kv span{color:var(--mut)}.kv b{font-weight:500;color:var(--cream);text-align:right}
+.note{color:var(--mut);font-size:9px;margin:4px 0 0}
+.chips{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:1px}.chips::-webkit-scrollbar{display:none}
+.chips button,.tg button{flex:none;border:1.5px solid var(--teal2);background:#051a18;color:var(--txt);font:500 9.5px "IBM Plex Mono",monospace;padding:0 9px;height:28px;cursor:pointer;letter-spacing:.05em;white-space:nowrap}
+.chips button.on,.tg button.on{background:var(--teal);border-color:var(--teal);color:#03211d;font-weight:700}
+.chips i{flex:none;width:1px;background:var(--teal2);margin:3px 3px}
+.tg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}.tg button{padding:0 1px;height:27px;font-size:8.5px;letter-spacing:0;overflow:hidden;text-overflow:ellipsis}
+.bar{display:grid;grid-template-columns:104px 1fr 50px;gap:6px;align-items:center;height:13px;line-height:13px}
+.bar u{display:block;height:6px;background:#0a2a27;position:relative;text-decoration:none}.bar u s{position:absolute;left:0;top:0;bottom:0;background:var(--teal)}
+.bar b{font-weight:500;color:var(--cream);text-align:right;white-space:nowrap}.bar span{color:var(--mut);white-space:nowrap;overflow:hidden}
+.sl{display:flex;align-items:center;gap:8px}.sl span{flex:none;color:var(--cream);white-space:nowrap;min-width:76px}
+#chart{width:100%;height:52px;display:block;margin-top:3px}
+input[type=range]{flex:1;min-width:0;width:100%;-webkit-appearance:none;appearance:none;height:26px;background:transparent;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:4px;background:var(--teal2)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:24px;margin-top:-10px;background:var(--am);border:0}
+input[type=range]::-moz-range-track{height:4px;background:var(--teal2)}input[type=range]::-moz-range-thumb{width:18px;height:24px;background:var(--am);border:0;border-radius:0}
+#tabs{display:grid;grid-template-columns:repeat(6,1fr);border-top:1.5px solid var(--teal2)}
+#tabs button{height:46px;border:0;border-right:1.5px solid var(--teal2);background:transparent;color:var(--cream);font:italic 700 12.5px "Chakra Petch",sans-serif;letter-spacing:.06em;cursor:pointer;padding:0}
+#tabs button:last-child{border-right:0}
+#tabs button.on{background:var(--am);color:#1b1200}
 #err{position:absolute;inset:0;display:none;place-items:center;padding:30px;text-align:center;color:var(--am);z-index:9;background:#04100f}
-@media (min-width:900px){#dock{align-items:center}#dock>*{width:min(720px,100%)}#fgrid{grid-template-columns:repeat(5,minmax(0,1fr))}#title i{font-size:48px}}
+@media (min-width:900px){#dock{align-items:center}#panel,#tabs{width:min(760px,100%)}#title i{font-size:38px}}
 </style>
 </head>
 <body>
@@ -108,27 +83,25 @@ input[type=range]::-moz-range-track{height:4px;background:var(--teal2)}input[typ
   <div id="stage">
     <canvas id="gl"></canvas>
     <div id="labels"></div>
-    <div id="marks"><svg id="leader"><path id="pl0" fill="none" stroke="#04100f" stroke-width="6" stroke-linejoin="round"/><path id="pl1" fill="none" stroke="#ffd23a" stroke-width="2.5" stroke-linejoin="round"/><g id="plv"></g><path id="lead" fill="none" stroke="#ffb62e" stroke-width="1.5"/></svg><div class="pin" id="pin"></div>
+    <div id="marks"><svg id="leader"><path id="tr0" fill="none" stroke="#04100f" stroke-width="6" stroke-linejoin="round"/><path id="tr1" fill="none" stroke="#5fd0ff" stroke-width="2.5" stroke-linejoin="round"/><circle id="trd" r="5" fill="#fff" stroke="#04100f" stroke-width="2" style="display:none"/><path id="pl0" fill="none" stroke="#04100f" stroke-width="6" stroke-linejoin="round"/><path id="pl1" fill="none" stroke="#ffd23a" stroke-width="2.5" stroke-linejoin="round"/><g id="plv"></g><path id="lead" fill="none" stroke="#ffb62e" stroke-width="1.5"/></svg><div class="pin" id="pin"></div>
       <div id="call"><h4 id="c-h">ELEVATION</h4><div id="c-b"></div></div></div>
-    <div class="br" id="b1"></div><div class="br" id="b2"></div><div class="br" id="b3"></div><div class="br" id="b4"></div>
-    <svg id="cross" viewBox="0 0 30 30" fill="none" stroke="#f4eed6" stroke-width="1.5"><path d="M15 2v9M15 19v9M2 15h9M19 15h9"/></svg>
+    <svg id="cross" viewBox="0 0 26 26" fill="none" stroke="#f4eed6" stroke-width="1.5"><path d="M13 2v7M13 17v7M2 13h7M17 13h7"/></svg>
     <div class="ov" id="title"><i>WALLAND.</i><span>TN / SURVEY</span></div>
+    <div class="ov" id="when"></div>
     <div class="ov" id="read"><span id="r-ll"></span><br><span id="r-el"></span></div>
     <div class="ov" id="side">
       <button id="b-north" aria-label="north up"><svg viewBox="-10 -10 20 20"><g id="needle"><path d="M0 -8L4 5L0 2L-4 5Z"/></g></svg></button>
       <button id="b-in" aria-label="zoom in">+</button><button id="b-out" aria-label="zoom out">−</button>
       <button id="b-2d" aria-label="plan view">2D</button>
-      <button id="b-orbit" aria-label="auto orbit"><svg viewBox="0 0 20 20"><path d="M16 10a6 6 0 1 1-2.2-4.6M14 2v4h-4"/></svg></button>
     </div>
     <div class="ov" id="sbar"><span id="bar"></span><span id="bart"></span></div>
+    <div class="ov" id="hint"></div>
     <div id="card"></div>
-    <div id="flow"><h3>WORLD FLOW / 20 STATES<button class="ck" id="flow-x" style="width:auto">CLOSE</button></h3><div id="fgrid"></div></div>
     <div id="err"></div>
   </div>
   <div id="dock">
-    <div id="shead"><button id="b-prev" aria-label="previous state">&lt;</button><span class="n" id="s-n">01</span><span class="nm" id="s-nm">BOOT</span><span class="tag" id="s-tag">REST</span><button id="b-flow">FLOW</button><button id="b-next" aria-label="next state">&gt;</button></div>
-    <div id="body"></div>
-    <div id="acts"><button class="btn" id="act-b"><span></span></button><button class="btn pri" id="act-a"><span></span></button></div>
+    <div id="panel"><div id="phead"><span id="pstat"></span><span id="pacts"></span></div><div id="body"></div></div>
+    <div id="tabs"><button data-t="look">LOOK</button><button data-t="measure">MEASURE</button><button data-t="water">WATER</button><button data-t="time">TIME</button><button data-t="land">LAND</button><button data-t="map">MAP</button></div>
   </div>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
@@ -191,7 +164,7 @@ var COVER = { 0: 'unclassified', 1: 'open water', 2: 'developed, open space', 3:
 var CLS_N = (function () { var n = new Array(16).fill(0); for (var i = 0; i < NC; i++) n[GRID[i] & 15]++; return n; })();
 
 /* --------------------------------------------------------------- texture */
-var L = { shade: true, contour: true, hydro: true, built: true, land: true, names: true, peaks: true, roads: true, bld: true };
+var L = { shade: true, contour: true, hydro: true, built: true, land: true, names: true, peaks: true, roads: true, bld: true, trees: true };
 var VIEW = 'facet', OV = { steep: false, low: false, level: 0, dim: false };
 var BAS = new Uint8Array(NC), basin = null;
 var tcv = document.createElement('canvas'); tcv.width = COLS; tcv.height = ROWS;
@@ -200,11 +173,13 @@ var BAND = [[4, 30, 30], [6, 52, 50], [10, 84, 78], [16, 128, 116], [40, 190, 17
 var RAMP = [[11, 58, 68], [15, 127, 122], [63, 174, 106], [227, 196, 74], [240, 138, 44], [232, 69, 44]];
 var LAND = { 1: [59, 188, 255], 2: [214, 200, 150], 3: [236, 220, 160], 4: [244, 232, 180], 5: [255, 245, 210], 6: [150, 140, 125], 7: [26, 122, 80], 8: [12, 86, 70], 9: [36, 140, 98], 10: [130, 160, 90], 11: [150, 176, 100], 12: [206, 186, 78], 13: [232, 150, 46], 14: [70, 190, 170], 15: [90, 210, 190] };
 var BW = [0, 0, 0.5, 0.75, 0.92, 1];
+var CPAL = { 0: [30, 40, 40], 1: [240, 228, 190], 2: [226, 160, 60], 3: [150, 176, 100], 4: [22, 110, 76], 5: [59, 188, 255], 6: [80, 200, 180], 7: [255, 255, 255], 8: [150, 140, 125] };
 function paint() {
   var d = timg.data, zr = DATA.zmax - DATA.zmin, lv = OV.level;
   for (var i = 0, j = 0; i < NC; i++, j += 4) {
     var g = GRID[i], cls = g & 15, s = L.shade ? SHADE[i] : 0.62, R, G, B, c;
-    if (VIEW === 'elev') {
+    if (VIEW === 'cover' && CY) { c = CPAL[CY[i]] || CPAL[0]; var mc = 0.45 + 0.7 * s; R = c[0] * mc; G = c[1] * mc; B = c[2] * mc; if (CB && CY[i] !== CB[i]) { if (CY[i] === 1) { R = 255; G = 80; B = 170; } else if (CB[i] === 4) { R = 255; G = 150; B = 40; } } }
+    else if (VIEW === 'elev') {
       var t = Math.max(0, Math.min(0.9999, (ELEV[i] - DATA.zmin) / zr)) * 5, k = t | 0, f = t - k, a0 = RAMP[k], a1 = RAMP[k + 1], m = 0.3 + 0.95 * s;
       R = (a0[0] + (a1[0] - a0[0]) * f) * m; G = (a0[1] + (a1[1] - a0[1]) * f) * m; B = (a0[2] + (a1[2] - a0[2]) * f) * m;
     } else if (VIEW === 'land') {
@@ -215,8 +190,8 @@ function paint() {
     }
     if (OV.dim) { R *= 0.5; G *= 0.5; B *= 0.5; }
     var w = L.hydro ? WG[i] : 0;
-    if (w && VIEW !== 'land') { R = R * (1 - w) + 70 * w; G = G * (1 - w) + 235 * w; B = B * (1 - w) + 220 * w; }
-    if (L.built && cls >= 2 && cls <= 5 && VIEW !== 'land') { var a = BW[cls]; R = R * (1 - a) + 244 * a; G = G * (1 - a) + (OV.dim ? 190 : 224) * a; B = B * (1 - a) + (OV.dim ? 60 : 160) * a; }
+    if (w && VIEW !== 'land' && VIEW !== 'cover') { R = R * (1 - w) + 70 * w; G = G * (1 - w) + 235 * w; B = B * (1 - w) + 220 * w; }
+    if (L.built && cls >= 2 && cls <= 5 && VIEW !== 'land' && VIEW !== 'cover') { var a = BW[cls]; R = R * (1 - a) + 244 * a; G = G * (1 - a) + (OV.dim ? 190 : 224) * a; B = B * (1 - a) + (OV.dim ? 60 : 160) * a; }
     if (OV.steep && SLP[i] > 25) { var q = SLP[i] > 35 ? 0.85 : 0.5; R = R * (1 - q) + 255 * q; G = G * (1 - q) + 70 * q; B = B * (1 - q) + 150 * q; }
     var h = HAND8[i];
     if (OV.low && h < 6) { R = R * 0.3 + 40; G = G * 0.3 + 150; B = B * 0.3 + 180; }
@@ -292,14 +267,12 @@ var ray = new THREE.Raycaster(), ndc = new THREE.Vector2();
 function pick(cx, cy) {
   var r = canvas.getBoundingClientRect(); ndc.set((cx - r.left) / r.width * 2 - 1, -((cy - r.top) / r.height) * 2 + 1);
   ray.setFromCamera(ndc, cam); var hit = ray.intersectObject(mesh, false)[0]; if (!hit) return;
-  var x = hit.point.x, z = hit.point.z, id = ST[cur].id;
-  if (id === 'measure' || id === 'profile') addPoint(x, z);
-  else if (id === 'hydro') delineate(x, z);
-  else if (id === 'inspect') inspect(x, z);
-  else { T.x = x; T.z = z; clampView(T); dirty = true; }
+  tapAt(hit.point.x, hit.point.z);
 }
-function setOrbit(on) { orbit = on; $('b-orbit').classList.toggle('on', on); if (on) dirty = true; }
-$('b-orbit').onclick = function () { setOrbit(!orbit); };
+function tapAt(x, z) {
+  if (tool === 'measure') addPoint(x, z); else if (tool === 'water') waterTap(x, z); else if (tool === 'look') inspect(x, z); else { T.x = x; T.z = z; clampView(T); dirty = true; }
+}
+function setOrbit(on) { orbit = on; if (on) dirty = true; }
 $('b-north').onclick = function () { T.az = Math.round(V.az / (2 * Math.PI)) * 2 * Math.PI; setOrbit(false); dirty = true; };
 $('b-in').onclick = function () { T.dist *= 0.7; clampView(T); dirty = true; };
 $('b-out').onclick = function () { T.dist *= 1.4; clampView(T); dirty = true; };
@@ -393,9 +366,6 @@ function clearBasin() { BAS.fill(0); basin = null; paint(); drawState(); save();
 function levelStats(lv) { var n = 0, b = 0; for (var i = 0; i < NC; i++) { var h = HAND8[i]; if (h !== 255 && h * 0.5 <= lv) { n++; var c = GRID[i] & 15; if (c >= 2 && c <= 5) b++; } } return { km2: n * CELL_KM2, built: b * CELL_KM2, share: b / BUILT_N * 100 }; }
 function steepStats() { var n25 = 0, n35 = 0, b = 0; for (var i = 0; i < NC; i++) if (SLP[i] > 25) { n25++; if (SLP[i] > 35) n35++; var c = GRID[i] & 15; if (c >= 2 && c <= 5) b++; } return { a: n25 * CELL_KM2, b: n35 * CELL_KM2, built: b / BUILT_N * 100 }; }
 var STEEP = null, LOW = null, level = 0, levelFt = 10, result = null, anim = null;
-function runScenario() {
-  var target = levelFt / FT, t0 = performance.now(); anim = function (now) { var k = Math.min(1, (now - t0) / 2200); OV.level = target * k; paint(); if (k >= 1) { anim = null; level = target; result = levelStats(target); result.ft = levelFt; done.scenario = true; save(); go(idOf('result')); } };
-}
 
 /* -------------------------------------------------------------------- OSM */
 var OSMQ = '[out:json][timeout:120][bbox:35.65,-83.92,35.80,-83.70];(way[highway];way[building];way[waterway];way[railway];node[place];node[amenity][name];way[amenity][name];node[natural=peak];node[historic][name];);out tags geom qt;';
@@ -532,183 +502,261 @@ function osmCard() {
     rd.onerror = function () { osmMsg = 'Could not read ' + f.name; osmCard(); }; rd.readAsText(f); };
 }
 
-/* ----------------------------------------------------------------- states */
-var done = {}, seen = {}, cur = 0, realFault = false;
-function idOf(id) { for (var i = 0; i < ST.length; i++) if (ST[i].id === id) return i; return 0; }
+/* --------------------------------------------------------------------- UI */
+var done = {}, tool = 'look', realFault = false, restored = false, touched = false;
 function kv(rows) { return '<div class="kv">' + rows.map(function (r) { return '<span>' + r[0] + '</span><b>' + r[1] + '</b>'; }).join('') + '</div>'; }
 function bar(name, pct, val) { return '<div class="bar"><span>' + name + '</span><u><s style="width:' + Math.min(100, pct).toFixed(1) + '%"></s></u><b>' + val + '</b></div>'; }
-function ck(key, label, on, no) { return '<button class="ck' + (on ? ' on' : '') + (no ? ' no' : '') + '" data-k="' + key + '"><i></i>' + label + '</button>'; }
-function setView(v) { VIEW = v; mesh.visible = v !== 'points'; pts.visible = v === 'points'; if (v === 'elev') { U.uCcol.value.setRGB(0.02, 0.07, 0.07); U.uInt.value = 20; } else if (v === 'land') { U.uCcol.value.setRGB(0.02, 0.1, 0.09); U.uInt.value = 40; } else { U.uCcol.value.setRGB(1, 0.72, 0.2); U.uInt.value = 40; } paint(); }
 function overlay(o) { OV.steep = !!o.steep; OV.low = !!o.low; OV.level = o.level || 0; OV.dim = !!o.dim; }
 function card(html, cls) { var c = $('card'); c.className = html ? 'on' + (cls ? ' ' + cls : '') : ''; c.innerHTML = html || ''; }
-function ctxSvg() {
-  var tn = DATA.tn, bl = DATA.blount, x0 = -90.4, x1 = -81.5, y0 = 34.9, y1 = 36.75, k = 0.82, Wd = 340, sc = Wd / ((x1 - x0) * k), Hh2 = (y1 - y0) * sc;
-  function P(r) { return r.map(function (p, i) { return (i ? 'L' : 'M') + ((p[0] - x0) * k * sc).toFixed(1) + ' ' + ((y1 - p[1]) * sc).toFixed(1); }).join('') + 'Z'; }
-  var wx = (-83.8133 - x0) * k * sc, wy = (y1 - 35.7281) * sc;
-  return '<svg class="ctx" viewBox="-4 -4 ' + (Wd + 8) + ' ' + (Hh2 + 8).toFixed(0) + '"><path d="' + P(tn) + '" fill="#0a4f49" stroke="#19c9b5" stroke-width="1.5"/><path d="' + P(bl) + '" fill="#19c9b5" stroke="#f4eed6" stroke-width=".8"/>' +
-    '<g stroke="#ffb62e" stroke-width="1.6" fill="none"><rect x="' + (wx - 5) + '" y="' + (wy - 5) + '" width="10" height="10"/><path d="M' + wx + ' ' + (wy - 13) + 'v6M' + wx + ' ' + (wy + 7) + 'v6M' + (wx - 13) + ' ' + wy + 'h6M' + (wx + 7) + ' ' + wy + 'h6"/></g></svg>';
+function setView(v) {
+  VIEW = v; mesh.visible = v !== 'points'; pts.visible = v === 'points';
+  if (v === 'elev') { U.uCcol.value.setRGB(0.02, 0.07, 0.07); U.uInt.value = 20; } else if (v === 'land' || v === 'cover') { U.uCcol.value.setRGB(0.02, 0.1, 0.09); U.uInt.value = 40; } else { U.uCcol.value.setRGB(1, 0.72, 0.2); U.uInt.value = 40; }
+  paint();
 }
-function report() {
-  var o = ['WALLAND. TN / SURVEY', 'Extent ' + WKM.toFixed(1) + ' x ' + HKM.toFixed(1) + ' km, ground ' + num(DATA.zmin * FT) + '-' + num(DATA.zmax * FT) + ' ft'];
-  if (insp) o.push('Point ' + fmtLL(toLL(insp.x, insp.z)) + ': ' + num(insp.m * FT) + ' ft, slope ' + insp.slope.toFixed(0) + ' deg facing ' + insp.asp + ', ' + insp.cover);
-  var ps = pathStats(); if (ps) o.push('Path ' + ps.km.toFixed(2) + ' km, change ' + (ps.de >= 0 ? '+' : '') + num(ps.de * FT) + ' ft, climb ' + num(ps.gain * FT) + ' ft');
-  if (basin) o.push('Watershed above ' + fmtLL(toLL(basin.x, basin.z)) + ': ' + basin.km2.toFixed(1) + ' km2' + (basin.outside ? ' (' + basin.inKm2.toFixed(1) + ' km2 inside this map)' : ''));
-  if (result) o.push('Ground within ' + result.ft + ' ft above nearest stream: ' + result.km2.toFixed(1) + ' km2, incl. ' + result.share.toFixed(0) + '% of built land');
-  return o.join('\n');
-}
-var ST = [
- { id: 'boot', nm: 'BOOT', tag: 'REST', enter: function () { setOrbit(true); card('<h1>WALLAND.</h1><h2>TN / SURVEY</h2><p>A measured 3D model of ' + WKM.toFixed(1) + ' by ' + HKM.toFixed(1) + ' km of Blount County ground, and twenty states for working on it.</p>'); },
-   body: function () { return '<p>START opens the survey from the beginning.' + (saved ? ' RESUME restores the last session saved in this browser.' : ' No saved session was found in this browser.') + '</p><p class="note">FLOW (top right of this bar) lists all twenty states and jumps to any of them.</p>'; },
-   a: ['START', function () { go(1); }], b: [saved ? 'RESUME' : 'FLOW', function () { if (saved) go(idOf('recovery')); else openFlow(); }] },
- { id: 'context', nm: 'CONTEXT', tag: 'READY', enter: function () { card('<p class="big">TENNESSEE</p>' + ctxSvg() + '<p>Blount County is filled. The marker is Walland, 35.7281° N 83.8133° W, where the Little River leaves the mountains.</p>'); },
-   body: function () { return kv([['STATE', 'Tennessee'], ['COUNTY', 'Blount'], ['MAP EXTENT', WKM.toFixed(1) + ' × ' + HKM.toFixed(1) + ' km'], ['MAP AREA', MAP_KM2.toFixed(0) + ' km²'], ['GROUND', num(DATA.zmin * FT) + '–' + num(DATA.zmax * FT) + ' ft'], ['GRID', '1 arc-second, about 30 m']]); },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['BACK', function () { go(cur - 1); }] },
- { id: 'entry', nm: 'ENTRY', tag: 'READY', enter: function () { Object.assign(T, { x: WAL[0], z: WAL[1], dist: 5, pol: 1.3, az: 2.5 }); card(''); },
-   body: function () { return '<p><b style="color:var(--cream)">WALLAND GAP</b> · ELEV ' + num(elevAt(WAL[0], WAL[1]) * FT) + ' ft</p><p>The view looks up the Little River through the gap in Chilhowee Mountain. The ridge on either side is about ' + num(700 * FT) + ' ft; the river is about ' + num(280 * FT) + ' ft.</p>'; },
-   a: ['ENTER', function () { go(cur + 1); }], b: ['BACK', function () { go(cur - 1); }] },
- { id: 'terrain', nm: 'TERRAIN 3D', tag: 'EXPLORE', enter: function () { Object.assign(T, HOME); },
-   body: function () { return '<p>How the ground is drawn:</p><div class="chips" id="views">' + [['facet', 'SURVEY'], ['elev', 'ELEVATION'], ['land', 'LAND USE'], ['points', 'POINTS']].map(function (v) { return '<button data-v="' + v[0] + '"' + (VIEW === v[0] ? ' class="on"' : '') + '>' + v[1] + '</button>'; }).join('') + '</div><div style="display:flex;align-items:center;gap:8px;margin-top:6px"><span style="color:var(--mut)">RELIEF ×' + EX.toFixed(1) + '</span><input id="ex" type="range" min="1" max="5" step="0.1" value="' + EX + '"></div>'; },
-   wire: function () { $('views').onclick = function (e) { var v = e.target.dataset.v; if (v) { setView(v); drawState(); save(); } }; $('ex').oninput = function () { setEx(+this.value); this.previousElementSibling.textContent = 'RELIEF ×' + EX.toFixed(1); }; },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['HOME VIEW', function () { Object.assign(T, HOME); dirty = true; }] },
- { id: 'navigate', nm: 'NAVIGATE', tag: 'EXPLORE',
-   body: function () { return kv([['ONE FINGER DRAG', 'turn and tilt'], ['PINCH', 'zoom'], ['TWO FINGERS DRAG', 'move across the ground'], ['TWIST', 'rotate'], ['TAP', 'centre on a point'], ['MOUSE', 'drag, wheel, shift-drag']]); },
-   a: ['TOWN', function () { Object.assign(T, { x: WAL[0], z: WAL[1], dist: 5.5, pol: 1.05 }); dirty = true; }], b: ['REGION', function () { Object.assign(T, { x: 0, z: 0.6, dist: 30, pol: 0.95, az: HOME.az }); dirty = true; }] },
- { id: 'layers', nm: 'LAYERS', tag: 'EXPLORE',
-   body: function () { return '<div class="cks" id="cks">' + ck('shade', 'TERRAIN SHADE', L.shade) + ck('contour', 'CONTOURS', L.contour) + ck('hydro', 'HYDRO', L.hydro) + ck('built', 'BUILT LAND', L.built) + ck('land', 'FIELDS', L.land) + ck('names', 'NAMES', L.names) + ck('peaks', 'SUMMITS', L.peaks) + (OSM ? ck('roads', 'ROADS', L.roads) + ck('bld', 'BUILDINGS', L.bld) : ck('', 'ROADS · NOT LOADED', false, true) + ck('', 'BUILDINGS · NOT LOADED', false, true)) + ck('osm', OSM ? 'RELOAD OSM DATA' : 'LOAD ROADS + BUILDINGS', false) + '</div>'; },
-   wire: function () { $('cks').onclick = function (e) { var b = e.target.closest('button'), k = b && b.dataset.k; if (!k) return; if (k === 'osm') { osmCard(); return; } L[k] = !L[k]; U.uContour.value = L.contour ? 1 : 0; if (OSM) buildOSM(OSM); paint(); drawState(); save(); }; },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['ALL ON', function () { for (var k in L) L[k] = true; U.uContour.value = 1; if (OSM) buildOSM(OSM); paint(); drawState(); save(); }] },
- { id: 'inspect', nm: 'INSPECT', tag: 'INSPECT',
-   body: function () { if (!insp) return '<p>Tap any point on the ground. The survey reads its elevation, slope, the direction the slope faces, land cover, and height above the nearest stream.</p>'; return kv([['COORDS', fmtLL(toLL(insp.x, insp.z))], ['ELEVATION', num(insp.m * FT) + ' ft · ' + num(insp.m) + ' m'], ['SLOPE', insp.slope.toFixed(0) + '° facing ' + insp.asp], ['LAND COVER', insp.cover], ['ABOVE NEAREST STREAM', insp.hand == null ? 'over 200 ft' : num(insp.hand * FT) + ' ft'], ['NEAREST PLACE', insp.near.n + ' · ' + insp.near.d.toFixed(1) + ' km']]); },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['CLEAR', function () { insp = null; drawState(); dirty = true; save(); }] },
- { id: 'measure', nm: 'MEASURE', tag: 'OPERATE',
-   body: function () { var s = pathStats(); if (!s) return '<p>Tap the ground to drop points. Each new point extends a path that follows the surface.</p><p class="note">' + path.length + ' point' + (path.length === 1 ? '' : 's') + ' placed. Two are needed for a distance.</p>'; return kv([['POINTS', path.length], ['DISTANCE', s.km.toFixed(2) + ' km · ' + (s.km * 0.621371).toFixed(2) + ' mi'], ['ELEVATION CHANGE', (s.de >= 0 ? '+' : '−') + num(Math.abs(s.de) * FT) + ' ft'], ['CLIMB / DESCENT', '+' + num(s.gain * FT) + ' / −' + num(s.loss * FT) + ' ft'], ['LOW / HIGH', num(s.lo * FT) + ' / ' + num(s.hi * FT) + ' ft']]); },
-   a: ['PROFILE', function () { go(cur + 1); }], b: ['UNDO POINT', function () { path.pop(); rebuildPath(); done.measure = path.length > 1; drawState(); save(); }] },
- { id: 'profile', nm: 'PROFILE', tag: 'OPERATE',
-   body: function () { var s = pathStats(); return '<canvas id="chart"></canvas>' + (s ? '<div class="g2"><span>LENGTH ' + s.km.toFixed(2) + ' km · CLIMB +' + num(s.gain * FT) + ' ft</span><span style="text-align:right">AVG GRADE ' + s.grade.toFixed(1) + '%</span></div>' : '<p class="note">No measured path yet. Showing the ground along a line across the middle of the view. Tap the map to start a path.</p>'); },
-   wire: function () { drawChart(); }, live: true,
-   a: ['NEXT', function () { go(cur + 1); }], b: ['CLEAR PATH', function () { path = []; rebuildPath(); done.measure = false; drawState(); save(); }] },
- { id: 'hydro', nm: 'HYDROLOGY', tag: 'OPERATE', enter: function () { if (!L.hydro) { L.hydro = true; paint(); } },
-   body: function () { if (!basin) return '<p>Tap a stream, or any ground: the survey walks downhill to the first stream, then traces every cell of ground that drains to that point and outlines the watershed.</p><p class="note">Streams and drainage are computed from the elevation grid. Flow in cubic feet per second needs a gauge and is not shown.</p>'; return kv([['OUTLET', fmtLL(toLL(basin.x, basin.z))], ['OUTLET ELEVATION', num(basin.m * FT) + ' ft'], ['WATERSHED AREA', basin.km2.toFixed(1) + ' km² · ' + (basin.km2 * 0.3861).toFixed(1) + ' mi²'], ['INSIDE THIS MAP', basin.inKm2.toFixed(1) + ' km²' + (basin.outside ? ' (rest lies upstream, off the map)' : '')], ['MAIN STEM ON MAP', basin.stem.toFixed(1) + ' km']]); },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['CLEAR', function () { clearBasin(); }] },
- { id: 'built', nm: 'BUILT / HUMAN', tag: 'EXPLORE', enter: function () { overlay({ dim: true }); L.built = true; paint(); }, leave: function () { overlay({}); paint(); },
-   body: function () { var t = BUILT_N; if (OSM) return kv([['BUILDINGS', num(OSM.blds.length)], [RNAME[0], OSM.km[0].toFixed(1) + ' km'], [RNAME[1], OSM.km[1].toFixed(1) + ' km'], [RNAME[2], OSM.km[2].toFixed(1) + ' km'], [RNAME[3], OSM.km[3].toFixed(1) + ' km']]) + '<p class="note" style="margin-top:4px">' + (OSM.src ? 'From ' + OSM.src + (OSM.fetched ? ', collected ' + OSM.fetched.slice(0, 10) : '') + '. ' : 'From OpenStreetMap. ') + num(OSM.withHeight) + ' have a real height; the rest are drawn 5 m tall.' + (OSM.bySource ? ' Origin: ' + Object.keys(OSM.bySource).map(function (k) { return k + ' ' + num(OSM.bySource[k]); }).join(', ') + '.' : '') + '</p>'; return bar('DEVELOPED OPEN', CLS_N[2] / t * 100, (CLS_N[2] * CELL_KM2).toFixed(1) + ' km²') + bar('LOW', CLS_N[3] / t * 100, (CLS_N[3] * CELL_KM2).toFixed(1) + ' km²') + bar('MEDIUM', CLS_N[4] / t * 100, (CLS_N[4] * CELL_KM2).toFixed(1) + ' km²') + bar('HIGH', CLS_N[5] / t * 100, (CLS_N[5] * CELL_KM2).toFixed(2) + ' km²') + '<p class="note" style="margin-top:5px">Developed land is ' + (t / NC * 100).toFixed(1) + '% of the map (' + (t * CELL_KM2).toFixed(1) + ' km²), from 30 m land cover; it follows roads and house lots. Roads and buildings are not loaded yet: use LOAD in state 06.</p>'; },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['BACK', function () { go(cur - 1); }] },
- { id: 'time', nm: 'TIME CHANGE', tag: 'OPERATE', lock: true,
-   body: function () { return '<p><b style="color:var(--am)">NEEDS DATA.</b> Change detection compares two dated layers of the same ground. This survey holds one land-cover layer, so there is nothing to compare.</p><p class="note">Two NLCD years (for example 2011 and 2021) or two dated building layers would unlock this state: new build, removed, unchanged.</p>'; },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['BACK', function () { go(cur - 1); }] },
- { id: 'env', nm: 'ENVIRONMENT', tag: 'RESOURCE', enter: function () { this.pv = VIEW; setView('land'); }, leave: function () { setView(this.pv || 'facet'); },
-   body: function () { var f = CLS_N[7] + CLS_N[8] + CLS_N[9], p = CLS_N[12], cr = CLS_N[13], g = CLS_N[10] + CLS_N[11], w = CLS_N[1] + CLS_N[14] + CLS_N[15]; function pc(n) { return (n / NC * 100).toFixed(1) + '%'; }
-     return bar('FOREST', f / NC * 100, pc(f)) + bar('PASTURE / HAY', p / NC * 100, pc(p)) + bar('DEVELOPED', BUILT_N / NC * 100, pc(BUILT_N)) + bar('SHRUB / GRASS', g / NC * 100, pc(g)) + bar('CROPS', cr / NC * 100, pc(cr)) + bar('WATER / WETLAND', w / NC * 100, pc(w)) + '<p class="note" style="margin-top:4px">Share of the mapped ground in each land-cover group. Forest is ' + pc(CLS_N[7]) + ' deciduous, ' + pc(CLS_N[8]) + ' evergreen, ' + pc(CLS_N[9]) + ' mixed.</p>'; },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['BACK', function () { go(cur - 1); }] },
- { id: 'risk', nm: 'RISK', tag: 'RISK', enter: function () { if (!STEEP) { STEEP = steepStats(); LOW = levelStats(3); } this.s = true; this.l = true; overlay({ steep: true, low: true }); paint(); }, leave: function () { overlay({}); paint(); },
-   body: function () { var me = ST[cur]; return '<div class="cks" id="rk">' + ck('s', 'STEEP GROUND', me.s) + ck('l', 'LOW GROUND BY STREAMS', me.l) + '</div><div style="margin-top:6px">' + kv([['OVER 25° / OVER 35°', STEEP.a.toFixed(1) + ' / ' + STEEP.b.toFixed(1) + ' km²'], ['WITHIN 10 FT ABOVE A STREAM', LOW.km2.toFixed(1) + ' km²'], ['BUILT LAND ON STEEP / LOW', STEEP.built.toFixed(0) + '% / ' + LOW.share.toFixed(0) + '%']]) + '</div><p class="note">Terrain screening only. These are measurements of slope and height, not landslide or flood ratings.</p>'; },
-   wire: function () { $('rk').onclick = function (e) { var b = e.target.closest('button'), me = ST[cur]; if (!b) return; me[b.dataset.k] = !me[b.dataset.k]; overlay({ steep: me.s, low: me.l }); paint(); drawState(); }; },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['BACK', function () { go(cur - 1); }] },
- { id: 'scenario', nm: 'SCENARIO', tag: 'OPERATE', enter: function () { overlay({ level: level }); paint(); },
-   body: function () { return '<p>Raise a water surface above every stream and see which ground it reaches.</p><div style="display:flex;align-items:center;gap:8px"><span style="color:var(--cream);white-space:nowrap" id="lvt">RISE ' + levelFt + ' ft</span><input id="lv" type="range" min="2" max="40" step="1" value="' + levelFt + '"></div><p class="note">This marks ground whose height above its nearest stream is under the chosen rise. It is a geometric test on the elevation grid, not a rainfall or flood forecast.</p>'; },
-   wire: function () { $('lv').oninput = function () { levelFt = +this.value; $('lvt').textContent = 'RISE ' + levelFt + ' ft'; }; },
-   a: ['RUN', function () { runScenario(); }], b: ['BACK', function () { go(cur - 1); }] },
- { id: 'result', nm: 'RESULT', tag: 'CHANGED', enter: function () { overlay({ level: level }); paint(); }, leave: function () { overlay({}); paint(); },
-   body: function () { if (!result) return '<p>No scenario has been run. Go back one state, set a rise and press RUN.</p>'; return kv([['RISE ABOVE STREAMS', result.ft + ' ft'], ['GROUND REACHED', result.km2.toFixed(1) + ' km² · ' + (result.km2 / MAP_KM2 * 100).toFixed(1) + '% of map'], ['BUILT LAND REACHED', result.built.toFixed(2) + ' km²'], ['SHARE OF ALL BUILT LAND', result.share.toFixed(0) + '%']]) + '<p class="note" style="margin-top:5px">Blue is the ground reached. Counts of buildings or parcels affected would need footprint data.</p>'; },
-   a: ['NEXT', function () { go(cur + 1); }], b: ['UNDO', function () { level = 0; result = null; done.scenario = false; save(); go(idOf('scenario')); }] },
- { id: 'fault', nm: 'FAULT', tag: 'FAULT', enter: function () { card('<p class="big">' + (realFault ? 'DISPLAY LOST' : 'FAULT DRILL') + '</p><p>' + (realFault ? 'The browser dropped the 3D drawing context. The survey data is intact.' : 'Nothing is wrong. This state is what appears if the browser drops the 3D drawing context. RETRY runs the recovery steps on the live session.') + '</p>', 'fault'); },
-   body: function () { return '<p>The session (state, camera, layers, point, path, watershed outlet, scenario) is saved to this browser each time it changes, when the browser allows storage.</p><p class="note">Storage ' + (canStore ? 'is available.' : 'is not available here, so a reload starts from the beginning.') + '</p>'; },
-   a: ['RETRY', function () { if (realFault) { try { location.reload(); } catch (e) {} } else go(idOf('recovery')); }], b: ['EXIT', function () { go(idOf('exit')); }] },
- { id: 'recovery', nm: 'RECOVERY', tag: 'RECOVERY', enter: function () { runRecovery(); },
-   body: function () { return '<p>Restoring from the copy saved in this browser. Each line is ticked when that part has been rebuilt.</p>'; },
-   a: ['CONTINUE', function () { go(recTo); }], b: ['START OVER', function () { wipe(); go(0); }] },
- { id: 'complete', nm: 'COMPLETE', tag: 'COMPLETE', enter: function () { var it = [['terrain', 'TERRAIN VIEWED', seen.terrain], ['inspect', 'POINT INSPECTED', done.inspect], ['measure', 'PATH MEASURED', done.measure], ['hydro', 'WATERSHED TRACED', done.hydro], ['scenario', 'SCENARIO RUN', done.scenario]];
-     card('<p class="big">WALLAND SURVEY</p><ul>' + it.map(function (x) { return '<li class="' + (x[2] ? 'y' : '') + '">' + x[1] + '</li>'; }).join('') + '</ul><pre id="rep">' + report().replace(/</g, '&lt;') + '</pre>'); },
-   body: function () { return '<p>The checklist shows which operations this session actually performed. The report below it is plain text built from the readings.</p><p class="note" id="cpn">COPY REPORT puts that text on the clipboard.</p>'; },
-   a: ['COPY REPORT', function () { var n = $('cpn'); try { navigator.clipboard.writeText(report()).then(function () { n.textContent = 'Copied.'; }, function () { n.textContent = 'The browser refused clipboard access. Select the report text and copy it by hand.'; }); } catch (e) { n.textContent = 'Clipboard is not available. Select the report text and copy it by hand.'; } }], b: ['EXIT', function () { go(cur + 1); }] },
- { id: 'exit', nm: 'EXIT', tag: 'COMPLETE', enter: function () { setOrbit(true); card('<h1>WALLAND.</h1><h2>SURVEY CLOSED</h2><p>The session stays saved in this browser.</p>'); },
-   body: function () { return '<p>RETURN goes back to the first state with the session kept. NEW SURVEY clears the saved point, path, watershed and scenario.</p>'; },
-   a: ['RETURN', function () { go(0); }], b: ['NEW SURVEY', function () { wipe(); go(0); }] }
-];
+function setEx(v) { EX = v; mesh.scale.y = pts.scale.y = v; if (bldMesh) bldMesh.scale.y = v; if (roadMesh) roadMesh.scale.y = v; treeGroup.scale.y = v; flowPts.scale.y = v; dirty = true; }
 function drawChart() {
-  var cv = $('chart'); if (!cv) return; var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = r.width * d; cv.height = r.height * d; var c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
-  var S = pathSamp.length > 1 ? pathSamp : (function () { var o = [], half = Math.min(9, V.dist * 0.42), ca = Math.cos(V.az), sa = Math.sin(V.az); for (var i = 0; i < 100; i++) { var t = (i / 99 * 2 - 1) * half; o.push({ d: (t + half), m: elevAt(V.x + t * ca, V.z - t * sa) }); } return o; })();
-  var lo = 1e9, hi = -1e9, i; for (i = 0; i < S.length; i++) { lo = Math.min(lo, S[i].m); hi = Math.max(hi, S[i].m); } var span = Math.max(40, hi - lo), Dk = S[S.length - 1].d, px = 34, w = r.width - px - 4, h = r.height - 14;
+  var cv = $('chart'); if (!cv || pathSamp.length < 2) return; var r = cv.getBoundingClientRect(), d = Math.min(2, devicePixelRatio || 1); cv.width = r.width * d; cv.height = r.height * d; var c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+  var S = pathSamp, lo = 1e9, hi = -1e9, i; for (i = 0; i < S.length; i++) { lo = Math.min(lo, S[i].m); hi = Math.max(hi, S[i].m); } var span = Math.max(40, hi - lo), Dk = S[S.length - 1].d, px = 34, w = r.width - px - 4, h = r.height - 12;
   c.clearRect(0, 0, r.width, r.height); c.font = '8px monospace'; c.fillStyle = '#5d9c93'; c.strokeStyle = '#0c3d38'; c.lineWidth = 1;
-  for (i = 0; i <= 2; i++) { var y = 3 + h - h * i / 2; c.beginPath(); c.moveTo(px, y); c.lineTo(px + w, y); c.stroke(); c.fillText(num((lo + span * i / 2) * FT), 0, y + 3); }
-  c.fillText('0', px, r.height - 1); c.fillText(Dk.toFixed(1) + ' km', px + w - 34, r.height - 1);
+  for (i = 0; i <= 1; i++) { var y = 3 + h - h * i; c.beginPath(); c.moveTo(px, y); c.lineTo(px + w, y); c.stroke(); c.fillText(num((lo + span * i) * FT), 0, y + (i ? 6 : 0)); }
+  c.fillText(Dk.toFixed(1) + ' km', px + w - 34, r.height - 1);
   c.beginPath(); c.moveTo(px, 3 + h); for (i = 0; i < S.length; i++) c.lineTo(px + S[i].d / Dk * w, 3 + h - (S[i].m - lo) / span * h); c.lineTo(px + w, 3 + h); c.closePath(); c.fillStyle = 'rgba(25,201,181,.3)'; c.fill(); c.strokeStyle = '#19c9b5'; c.lineWidth = 1.5; c.stroke();
 }
-function setEx(v) { EX = v; mesh.scale.y = pts.scale.y = v; if (bldMesh) bldMesh.scale.y = v; if (roadMesh) roadMesh.scale.y = v; dirty = true; }
+
+/* ------------------------------------------------------------------ trees */
+// One mark per 30 m cell of forest land cover near the view. They show where forest is, not surveyed individual trees.
+var treeGroup = new THREE.Group(), treeKey = '', TREE_MAX = 6500, tmpM = new THREE.Matrix4(), tmpC = new THREE.Color();
+scene.add(new THREE.AmbientLight(0xffffff, 0.95)); (function () { var d = new THREE.DirectionalLight(0xffffff, 0.75); d.position.set(-0.5, 1, -0.6); scene.add(d); })();
+var coneG = new THREE.ConeGeometry(0.0042, 0.013, 5); coneG.translate(0, 0.0065, 0);
+var ballG = new THREE.IcosahedronGeometry(0.0052, 0); ballG.scale(1, 1.15, 1); ballG.translate(0, 0.0068, 0);
+var cones = new THREE.InstancedMesh(coneG, new THREE.MeshLambertMaterial(), TREE_MAX), balls = new THREE.InstancedMesh(ballG, new THREE.MeshLambertMaterial(), TREE_MAX);
+cones.setColorAt(0, tmpC.setRGB(0, 0.4, 0.3)); balls.setColorAt(0, tmpC);            // the colour buffer must exist before the first draw
+cones.frustumCulled = balls.frustumCulled = false; cones.count = balls.count = 0; treeGroup.add(cones); treeGroup.add(balls); scene.add(treeGroup);
+function updateTrees() {
+  var on = L.trees && V.dist < 5.6 && VIEW !== 'points' && !dated; treeGroup.visible = on; if (!on) { treeKey = ''; return; }
+  var far = V.dist > 3.2, key = Math.round(T.x / 0.2) + ',' + Math.round(T.z / 0.2) + ',' + (far ? 1 : 0); if (key === treeKey) return; treeKey = key;
+  var R = far ? 1.5 : 1.0, c0 = cellOf(T.x - R, T.z - R), c1 = cellOf(T.x + R, T.z + R), r0 = (c0 / COLS) | 0, r1 = (c1 / COLS) | 0, x0 = c0 % COLS, x1 = c1 % COLS, nc = 0, nb = 0;
+  for (var r = r0; r <= r1; r++) for (var c = x0; c <= x1; c++) {
+    var i = r * COLS + c, cls = GRID[i] & 15; if (cls < 7 || cls > 9) continue;
+    var h = Math.imul(i + 1, 2654435761) >>> 0; if (far && (h & 3)) continue;
+    var p = xzOf(i), x = p[0] + ((h >> 4 & 255) / 255 - 0.5) * 0.024, z = p[1] + ((h >> 12 & 255) / 255 - 0.5) * 0.024, s = (0.8 + (h >> 20 & 255) / 255 * 0.55) * (far ? 1.7 : 1), ever = cls === 8 || (cls === 9 && (h & 4)), v = (h >> 8 & 15) / 15;
+    tmpM.makeScale(s, s, s); tmpM.setPosition(x, elevAt(x, z) / 1000, z);
+    if (ever) { if (nc >= TREE_MAX) continue; cones.setMatrixAt(nc, tmpM); cones.setColorAt(nc++, tmpC.setRGB(0.06 + v * 0.04, 0.4 + v * 0.12, 0.32 + v * 0.06)); }
+    else { if (nb >= TREE_MAX) continue; balls.setMatrixAt(nb, tmpM); balls.setColorAt(nb++, tmpC.setRGB(0.16 + v * 0.1, 0.6 + v * 0.16, 0.4 + v * 0.08)); }
+  }
+  cones.count = nc; balls.count = nb; cones.instanceMatrix.needsUpdate = balls.instanceMatrix.needsUpdate = true;
+  if (cones.instanceColor) cones.instanceColor.needsUpdate = true; if (balls.instanceColor) balls.instanceColor.needsUpdate = true;
+}
+
+/* ------------------------------------------------------------------ water */
+// Dots move along the computed drainage directions, faster where more ground drains through. Shown only in WATER.
+var FN = 1500, fcell = new Int32Array(FN), ft = new Float32Array(FN), fseeds = [], flowKey = '', fpos = new Float32Array(FN * 3);
+var flowPts = new THREE.Points(new THREE.BufferGeometry(), new THREE.PointsMaterial({ color: 0xeafcff, size: 3.2, sizeAttenuation: false, depthTest: true, transparent: true, opacity: 0.95 }));
+flowPts.geometry.setAttribute('position', new THREE.BufferAttribute(fpos, 3)); flowPts.frustumCulled = false; flowPts.visible = false; scene.add(flowPts);
+function seedFlow() {
+  var key = Math.round(T.x / 0.5) + ',' + Math.round(T.z / 0.5) + ',' + Math.round(V.dist); if (key === flowKey) return; flowKey = key;
+  if (!KID) buildKids(); var R = Math.max(1.5, Math.min(7, V.dist * 0.7)), c0 = cellOf(T.x - R, T.z - R), c1 = cellOf(T.x + R, T.z + R), r0 = (c0 / COLS) | 0, r1 = (c1 / COLS) | 0, x0 = c0 % COLS, x1 = c1 % COLS;
+  fseeds = []; for (var r = r0; r <= r1; r++) for (var c = x0; c <= x1; c++) { var i = r * COLS + c; if (GRID[i] >> 4) fseeds.push(i); }
+  for (var k = 0; k < FN; k++) { fcell[k] = fseeds.length ? fseeds[(Math.random() * fseeds.length) | 0] : -1; ft[k] = Math.random(); }
+}
+function stepFlow(dt) {
+  seedFlow(); var rec = buildKids.rec;
+  for (var k = 0; k < FN; k++) {
+    var c = fcell[k]; if (c < 0) { fpos[k * 3 + 1] = -9; continue; }
+    ft[k] += dt * (1.6 + (GRID[c] >> 4) * 0.55);
+    while (ft[k] >= 1) { ft[k] -= 1; c = rec[c]; if (c < 0 || !(GRID[c] >> 4)) { c = fseeds[(Math.random() * fseeds.length) | 0]; ft[k] = 0; } }
+    fcell[k] = c; var n = rec[c] >= 0 ? rec[c] : c, a = xzOf(c), b = xzOf(n), t = ft[k];
+    fpos[k * 3] = a[0] + (b[0] - a[0]) * t; fpos[k * 3 + 1] = (ELEV[c] + (ELEV[n] - ELEV[c]) * t) / 1000 + 0.0028; fpos[k * 3 + 2] = a[1] + (b[1] - a[1]) * t;
+  }
+  flowPts.geometry.attributes.position.needsUpdate = true;
+}
+var trace = null, levelFt = 0, BCELL = null;
+function waterTap(x, z) {
+  delineate(x, z); var rec = buildKids.rec, c = cellOf(x, z), pts2 = [], len = 0, hitStream = null, guard = 0, start = ELEV[c];
+  while (c >= 0 && guard++ < 6000) { var p = xzOf(c); if (pts2.length) { var q = pts2[pts2.length - 1]; len += Math.hypot(p[0] - q.x, p[1] - q.z); } pts2.push({ x: p[0], z: p[1], m: ELEV[c] }); if (hitStream == null && (GRID[c] >> 4)) hitStream = len; var n = rec[c]; if (n < 0) break; c = n; }
+  var last = pts2[pts2.length - 1], col = Math.round((last.x / WKM + 0.5) * (COLS - 1)), row = Math.round((last.z / HKM + 0.5) * (ROWS - 1));
+  var edge = row <= 1 ? 'north' : row >= ROWS - 2 ? 'south' : col <= 1 ? 'west' : col >= COLS - 2 ? 'east' : null;
+  trace = { pts: pts2, km: len, drop: start - last.m, edge: edge, toStream: hitStream, x: x, z: z, m: start, t: 0 };
+  done.water = true; drawState(); save();
+}
+function bldCells() { if (!OSM) return null; if (!BCELL || BCELL.n !== OSM.blds.length) { BCELL = new Int32Array(OSM.blds.length); for (var i = 0; i < OSM.blds.length; i++) BCELL[i] = cellOf(OSM.blds[i].p[0][0], OSM.blds[i].p[0][1]); BCELL.n = OSM.blds.length; } return BCELL; }
+function riseStats(lv) { var s = levelStats(lv), bc = bldCells(), n = 0; if (bc) for (var i = 0; i < bc.length; i++) { var h = HAND8[bc[i]]; if (h !== 255 && h * 0.5 <= lv) n++; } s.blds = bc ? n : null; return s; }
+
+/* ------------------------------------------------------------------- time */
+var HIST = null, dated = null, imgTex = {}, CY = null, CB = null, coverYear = null;
+function unrleN(s) { var r = b64(s), o = new Uint8Array(NC); for (var p = 0, q = 0; p < r.length && q < NC; p += 2) { o.fill(r[p], q, Math.min(NC, q + r[p + 1])); q += r[p + 1]; } return o; }
+function bootHistory() {
+  function got(h) { if (h && ((h.layers && h.layers.length) || h.cover)) { HIST = h; if (tool === 'time') drawState(); } }
+  if (DATA.hist) { got(DATA.hist); return; }
+  fetch('data/walland-history.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(got).catch(function () {});
+}
+function showNow() { dated = null; coverYear = null; CY = CB = null; U.map.value = tex; $('when').style.display = 'none'; if (VIEW === 'cover') setView('facet'); else paint(); treeKey = ''; dirty = true; }
+function showLayer(l) {
+  coverYear = null; if (VIEW === 'cover') setView('facet');
+  var apply = function (t) { dated = l; U.map.value = t; $('when').textContent = l.label; $('when').style.display = 'block'; dirty = true; drawState(); };
+  if (imgTex[l.id]) { apply(imgTex[l.id]); return; }
+  dated = l; $('when').textContent = l.label + ' · LOADING'; $('when').style.display = 'block'; drawState();
+  new THREE.TextureLoader().load(l.file, function (t) { t.minFilter = THREE.LinearMipmapLinearFilter; t.anisotropy = tex.anisotropy; imgTex[l.id] = t; if (dated === l) apply(t); },
+    undefined, function () { if (dated === l) { showNow(); $('pstat').textContent = l.label + ' could not be loaded.'; } });
+}
+function showCover(y) {
+  dated = null; U.map.value = tex; var c = HIST.cover; if (!c || c.w !== COLS || c.h !== ROWS) return;
+  CY = unrleN(c.grids[y]); CB = unrleN(c.grids[c.years[0]]); coverYear = +y; $('when').textContent = y + ' LAND COVER'; $('when').style.display = 'block'; setView('cover'); drawState();
+}
+function coverChange() { var dev = 0, tree = 0, d0 = 0, d1 = 0; for (var i = 0; i < NC; i++) { if (CB[i] === 1) d0++; if (CY[i] === 1) d1++; if (CY[i] === 1 && CB[i] !== 1) dev++; if (CB[i] === 4 && CY[i] !== 4) tree++; } return { dev: dev * CELL_KM2, tree: tree * CELL_KM2, d0: d0 * CELL_KM2, d1: d1 * CELL_KM2 }; }
+
+/* ----------------------------------------------------------------- panels */
+function report() {
+  var o = ['WALLAND. TN / SURVEY'];
+  if (insp) o.push('Point ' + fmtLL(toLL(insp.x, insp.z)) + ': ' + num(insp.m * FT) + ' ft, slope ' + insp.slope.toFixed(0) + ' deg facing ' + insp.asp + ', ' + insp.cover);
+  var ps = pathStats(); if (ps) o.push('Path ' + ps.km.toFixed(2) + ' km, change ' + (ps.de >= 0 ? '+' : '') + num(ps.de * FT) + ' ft, climb ' + num(ps.gain * FT) + ' ft');
+  if (basin) o.push('Watershed above ' + fmtLL(toLL(basin.x, basin.z)) + ': ' + basin.km2.toFixed(1) + ' km2');
+  return o.join('\n');
+}
+function act(label, fn) { return { label: label, fn: fn }; }
+var PANELS = {
+  look: function () {
+    if (!insp) return { stat: 'Tap the ground to read that point.', body: '' };
+    return { stat: fmtLL(toLL(insp.x, insp.z)), acts: [act('COPY', function () { var s = $('pstat'); try { navigator.clipboard.writeText(report()).then(function () { s.textContent = 'Copied the readings.'; }, function () { s.textContent = 'The browser refused the clipboard.'; }); } catch (e) { s.textContent = 'Clipboard is not available here.'; } }), act('CLEAR', function () { insp = null; drawState(); save(); })],
+      body: kv([['ELEVATION', num(insp.m * FT) + ' ft · ' + num(insp.m) + ' m'], ['SLOPE', insp.slope.toFixed(0) + '° facing ' + insp.asp], ['LAND COVER', insp.cover], ['ABOVE NEAREST STREAM', insp.hand == null ? 'over 200 ft' : num(insp.hand * FT) + ' ft'], ['NEAREST PLACE', insp.near.n + ' · ' + insp.near.d.toFixed(1) + ' km']]) };
+  },
+  measure: function () {
+    var s = pathStats(); if (!path.length) return { stat: 'Tap the ground to drop the first point of a path.', body: '' };
+    var acts = [act('UNDO', function () { path.pop(); rebuildPath(); drawState(); save(); }), act('CLEAR', function () { path = []; rebuildPath(); drawState(); save(); })];
+    if (!s) return { stat: 'One point placed. Tap again to measure to it.', acts: acts, body: '' };
+    return { stat: s.km.toFixed(2) + ' km · ' + (s.km * 0.621371).toFixed(2) + ' mi · ' + path.length + ' points', acts: acts,
+      body: kv([['ELEVATION CHANGE', (s.de >= 0 ? '+' : '−') + num(Math.abs(s.de) * FT) + ' ft'], ['CLIMB / DESCENT', '+' + num(s.gain * FT) + ' / −' + num(s.loss * FT) + ' ft · ' + s.grade.toFixed(1) + '% avg']]) + '<canvas id="chart"></canvas>', after: drawChart };
+  },
+  water: function () {
+    var rows = [], acts = [], lv = levelFt / FT;
+    if (trace) {
+      rows.push(['RUNS', trace.km.toFixed(1) + ' km, drops ' + num(trace.drop * FT) + ' ft']);
+      rows.push(['ENDS', trace.edge ? 'at the ' + trace.edge + ' edge of the map' : 'in a hollow on the map']);
+      if (basin) rows.push(['DRAINS TO IT', basin.km2.toFixed(1) + ' km²' + (basin.outside ? ' (' + basin.inKm2.toFixed(1) + ' on map)' : '')]);
+    }
+    if (levelFt > 0) { var r = riseStats(lv); rows.push(['RISE REACHES', r.km2.toFixed(1) + ' km²' + (r.blds != null ? ' · ' + num(r.blds) + ' buildings' : '')]); }
+    if (trace || levelFt > 0) acts.push(act('CLEAR', function () { trace = null; BAS.fill(0); basin = null; levelFt = 0; overlay({}); paint(); drawState(); save(); }));
+    return { stat: trace ? 'Blue: the way down. Yellow: what drains to it.' : 'Tap the ground to see where its water goes.', acts: acts,
+      body: '<div class="sl"><span id="lvt">' + (levelFt ? 'RISE ' + levelFt + ' ft' : 'RISE off') + '</span><input id="lv" type="range" min="0" max="40" step="1" value="' + levelFt + '" aria-label="water rise above streams in feet"></div>' + kv(rows) + (rows.length ? '' : '<p class="note">The slider raises a surface above every stream. Both are geometry on the elevation grid, not a flood forecast. Moving dots show the direction streams run.</p>'),
+      after: function () { $('lv').oninput = function () { levelFt = +this.value; $('lvt').textContent = levelFt ? 'RISE ' + levelFt + ' ft' : 'RISE off'; overlay({ level: levelFt / FT }); paint(); }; $('lv').onchange = function () { drawState(); save(); }; } };
+  },
+  time: function () {
+    if (!HIST) return { stat: 'No dated layers are stored with this page yet.', body: '<p class="note">Old topographic maps, aerial photographs and land cover by year are collected into the site\'s data folder. When they are there, they are listed here.</p>' };
+    var chips = '<button data-now="1"' + (!dated && coverYear == null ? ' class="on"' : '') + '>NOW</button>';
+    (HIST.layers || []).forEach(function (l, i) { chips += '<button data-l="' + i + '"' + (dated === l ? ' class="on"' : '') + '>' + l.label + '</button>'; });
+    var cv = HIST.cover && HIST.cover.w === COLS ? HIST.cover : null;
+    if (cv) { chips += '<i></i>'; cv.years.forEach(function (y) { chips += '<button data-y="' + y + '"' + (coverYear === y ? ' class="on"' : '') + '>' + y + ' COVER</button>'; }); }
+    var info = '', stat = 'Pick a date. The ground is redrawn from that record.';
+    if (dated) { stat = dated.label + ' laid over the terrain.'; info = '<p class="note">' + dated.source + (dated.sheets && dated.sheets.length ? ': ' + dated.sheets.map(function (s) { try { return decodeURIComponent(s); } catch (e) { return s; } }).join('; ') : '') + '. Blank ground means no sheet or photo covered it. Roads and buildings drawn on top are today\'s.</p>'; }
+    else if (coverYear != null) { var ch = coverChange(), y0 = cv.years[0]; stat = 'Land cover in ' + coverYear + '.';
+      info = (coverYear === y0 ? '' : kv([['DEVELOPED ' + y0 + ' → ' + coverYear, ch.d0.toFixed(1) + ' → ' + ch.d1.toFixed(1) + ' km²'], ['BECAME DEVELOPED (pink)', ch.dev.toFixed(2) + ' km²'], ['TREE COVER LOST (orange)', ch.tree.toFixed(2) + ' km²']])) + '<p class="note">' + cv.source + ', 30 m cells.</p>'; }
+    return { stat: stat, body: '<div class="chips" id="tchips">' + chips + '</div>' + info, after: function () {
+      $('tchips').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.now) { showNow(); drawState(); } else if (b.dataset.l) showLayer(HIST.layers[+b.dataset.l]); else if (b.dataset.y) showCover(b.dataset.y); };
+      var on = $('tchips').querySelector('.on'); if (on && on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'center' }); } };
+  },
+  land: function () {
+    var f = CLS_N[7] + CLS_N[8] + CLS_N[9], p = CLS_N[12] + CLS_N[13], g = CLS_N[10] + CLS_N[11]; function pc(n) { return (n / NC * 100).toFixed(1) + '%'; }
+    return { stat: OSM ? num(OSM.blds.length) + ' buildings · ' + num(OSM.km[0] + OSM.km[1] + OSM.km[2]) + ' km of roads' : 'Land cover of the mapped ground.',
+      body: bar('FOREST', f / NC * 100, pc(f)) + bar('PASTURE / CROPS', p / NC * 100, pc(p)) + bar('DEVELOPED', BUILT_N / NC * 100, pc(BUILT_N)) + bar('SHRUB / GRASS', g / NC * 100, pc(g)) +
+        '<div class="chips" id="lchips" style="margin-top:6px">' + [['facet', 'SURVEY'], ['land', 'LAND USE'], ['elev', 'ELEVATION'], ['points', 'POINTS']].map(function (v) { return '<button data-v="' + v[0] + '"' + (VIEW === v[0] ? ' class="on"' : '') + '>' + v[1] + '</button>'; }).join('') + '<i></i><button data-s="1"' + (OV.steep ? ' class="on"' : '') + '>STEEP &gt; 25°</button></div>',
+      after: function () { $('lchips').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; if (b.dataset.s) { OV.steep = !OV.steep; paint(); } else { if (dated || coverYear != null) showNow(); setView(b.dataset.v); } drawState(); save(); }; } };
+  },
+  map: function () {
+    var items = [['contour', 'CONTOURS'], ['hydro', 'WATER'], ['roads', 'ROADS'], ['bld', 'BUILDINGS'], ['trees', 'TREES'], ['built', 'BUILT LAND'], ['land', 'FIELDS'], ['names', 'NAMES'], ['peaks', 'SUMMITS'], ['shade', 'SHADE']];
+    if (!OSM) items = items.filter(function (i) { return i[0] !== 'roads' && i[0] !== 'bld'; });
+    return { stat: 'What is drawn.', acts: OSM ? [] : [act('LOAD ROADS + BUILDINGS', osmCard)],
+      body: '<div class="tg" id="tg">' + items.map(function (i) { return '<button data-k="' + i[0] + '"' + (L[i[0]] ? ' class="on"' : '') + '>' + i[1] + '</button>'; }).join('') + '</div><div class="sl" style="margin-top:5px"><span id="ext">RELIEF ×' + EX.toFixed(1) + '</span><input id="ex" type="range" min="1" max="4" step="0.1" value="' + EX + '" aria-label="vertical exaggeration"></div>',
+      after: function () {
+        $('tg').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; var k = b.dataset.k; L[k] = !L[k]; U.uContour.value = L.contour ? 1 : 0; if (OSM && (k === 'roads' || k === 'bld')) buildOSM(OSM); treeKey = ''; paint(); drawState(); save(); };
+        $('ex').oninput = function () { setEx(+this.value); $('ext').textContent = 'RELIEF ×' + EX.toFixed(1); }; $('ex').onchange = save; } };
+  }
+};
 function drawState() {
-  var s = ST[cur]; $('s-n').textContent = ('0' + (cur + 1)).slice(-2); $('s-nm').textContent = s.nm; var tg = $('s-tag'); tg.textContent = s.tag; tg.className = 'tag ' + s.tag.toLowerCase();
-  $('body').innerHTML = s.body(); if (s.wire) s.wire();
-  $('act-a').firstChild.textContent = s.a[0]; $('act-b').firstChild.textContent = s.b[0];
-  $('b-prev').disabled = cur === 0; $('b-next').disabled = cur === ST.length - 1; dirty = true;
+  var p = PANELS[tool](); $('pstat').textContent = p.stat || ''; $('body').innerHTML = p.body || '';
+  var host = $('pacts'); host.innerHTML = ''; (p.acts || []).forEach(function (a) { var b = document.createElement('button'); b.textContent = a.label; b.onclick = a.fn; host.appendChild(b); });
+  Array.prototype.forEach.call($('tabs').children, function (b) { b.classList.toggle('on', b.dataset.t === tool); });
+  if (p.after) p.after(); dirty = true;
 }
-function go(i) {
-  i = Math.max(0, Math.min(ST.length - 1, i)); var old = ST[cur]; if (old.leave) old.leave(); card(''); setOrbit(false);
-  cur = i; var s = ST[cur]; seen[s.id] = true; if (s.enter) s.enter(); drawState(); clampView(T); if (s.id !== 'recovery' && s.id !== 'fault' && s.id !== 'boot') save();
+function setTool(t) {
+  tool = t; flowPts.visible = t === 'water'; overlay({ steep: OV.steep, level: t === 'water' ? levelFt / FT : 0 });
+  if (t !== 'time' && (dated || coverYear != null)) showNow(); else paint();
+  drawState(); save();
 }
-$('act-a').onclick = function () { ST[cur].a[1](); }; $('act-b').onclick = function () { ST[cur].b[1](); };
-$('b-prev').onclick = function () { go(cur - 1); }; $('b-next').onclick = function () { go(cur + 1); };
-function openFlow() { $('fgrid').innerHTML = ST.map(function (s, i) { return '<button data-i="' + i + '" class="' + (i === cur ? 'cur ' : '') + (seen[s.id] ? 'seen ' : '') + (s.lock ? 'lock' : '') + '"><b>' + ('0' + (i + 1)).slice(-2) + '</b>' + s.nm + '</button>'; }).join(''); $('flow').classList.add('on'); }
-$('b-flow').onclick = openFlow; $('flow-x').onclick = function () { $('flow').classList.remove('on'); };
-$('fgrid').onclick = function (e) { var b = e.target.closest('button'); if (!b) return; $('flow').classList.remove('on'); go(+b.dataset.i); };
+$('tabs').onclick = function (e) { var b = e.target.closest('button'); if (b) setTool(b.dataset.t); };
+function hint(text, btn, fn) { var h = $('hint'); h.style.opacity = text ? 1 : 0; h.innerHTML = ''; if (!text) return; h.appendChild(document.createTextNode(text)); if (btn) { var b = document.createElement('button'); b.textContent = btn; b.onclick = fn; h.appendChild(b); } }
+canvas.addEventListener('pointerdown', function () { if (!touched) { touched = true; hint(''); } });
 
 /* ---------------------------------------------------------------- session */
-var KEY = 'walland-survey-1', canStore = false, saved = null, recTo = 3;
+var KEY = 'walland-survey-2', canStore = false, saved = null;
 try { localStorage.setItem(KEY + '-t', '1'); localStorage.removeItem(KEY + '-t'); canStore = true; saved = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) { canStore = false; }
-function save() { if (!canStore) return; try { localStorage.setItem(KEY, JSON.stringify({ s: ST[cur].id, cam: T, L: L, view: VIEW, ex: EX, path: path, insp: insp && [insp.x, insp.z], basin: basin && [basin.x, basin.z], level: level, levelFt: levelFt, done: done, seen: seen })); } catch (e) {} }
-function wipe() { path = []; rebuildPath(); insp = null; BAS.fill(0); basin = null; level = 0; result = null; done = {}; seen = {}; saved = null; overlay({}); setView('facet'); try { localStorage.removeItem(KEY); } catch (e) {} }
-function runRecovery() {
-  var src = saved; try { src = JSON.parse(localStorage.getItem(KEY) || 'null') || saved; } catch (e) {}
-  var steps = [['TERRAIN REBUILT', function () { paint(); }],
-    ['LAYERS AND VIEW RESTORED', function () { if (src) { for (var k in L) if (k in (src.L || {})) L[k] = src.L[k]; U.uContour.value = L.contour ? 1 : 0; setEx(src.ex || 2.2); setView(src.view || 'facet'); } }],
-    ['POINT, PATH AND WATERSHED RESTORED', function () { if (src) { path = src.path || []; rebuildPath(); if (src.insp) inspect(src.insp[0], src.insp[1]); if (src.basin) delineate(src.basin[0], src.basin[1]); level = src.level || 0; levelFt = src.levelFt || 10; if (level) { result = levelStats(level); result.ft = levelFt; } done = src.done || done; seen = src.seen || seen; } }],
-    ['LAST STATE AND CAMERA FOUND', function () { if (src) { Object.assign(T, src.cam || HOME); recTo = idOf(src.s); if (ST[recTo].id === 'recovery' || ST[recTo].id === 'fault') recTo = 3; } else recTo = 3; }]];
-  card('<p class="big">RESTORING SESSION</p><ul>' + steps.map(function (s, i) { return '<li id="rs' + i + '">' + s[0] + '</li>'; }).join('') + '</ul><p id="rsn">' + (src ? '' : 'No saved session was found. CONTINUE opens the terrain.') + '</p>');
-  steps.forEach(function (s, i) { setTimeout(function () { if (ST[cur].id !== 'recovery') return; try { s[1](); $('rs' + i).className = 'y'; } catch (e) { $('rs' + i).textContent += ' · FAILED'; } if (i === steps.length - 1) { drawState(); $('rsn').textContent = 'Ready. CONTINUE resumes at ' + ('0' + (recTo + 1)).slice(-2) + ' ' + ST[recTo].nm + '.'; } }, 350 * (i + 1)); });
+function save() { if (!canStore) return; try { localStorage.setItem(KEY, JSON.stringify({ tool: tool, cam: T, L: L, view: VIEW === 'cover' ? 'facet' : VIEW, ex: EX, path: path, insp: insp && [insp.x, insp.z], wat: trace && [trace.x, trace.z], levelFt: levelFt })); } catch (e) {} }
+function reset() { try { localStorage.removeItem(KEY); } catch (e) {} path = []; rebuildPath(); insp = null; trace = null; BAS.fill(0); basin = null; levelFt = 0; overlay({}); Object.assign(T, HOME); setView('facet'); setTool('look'); hint(''); }
+function restore() {
+  if (!saved) return false;
+  try {
+    for (var k in L) if (saved.L && k in saved.L) L[k] = saved.L[k]; U.uContour.value = L.contour ? 1 : 0; EX = saved.ex || EX; if (saved.cam) Object.assign(T, saved.cam);
+    path = saved.path || []; rebuildPath(); if (saved.insp) inspect(saved.insp[0], saved.insp[1]); levelFt = saved.levelFt || 0; if (saved.wat) waterTap(saved.wat[0], saved.wat[1]);
+    VIEW = ['facet', 'land', 'elev', 'points'].indexOf(saved.view) >= 0 ? saved.view : 'facet'; tool = PANELS[saved.tool] ? saved.tool : 'look'; return true;
+  } catch (e) { return false; }
 }
-canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); realFault = true; go(idOf('fault')); });
+canvas.addEventListener('webglcontextlost', function (e) { e.preventDefault(); realFault = true; save();
+  card('<p class="big">DISPLAY LOST</p><p>The browser dropped the 3D drawing. Your point, path and view are saved.</p><button class="cb pri" id="f-re">RELOAD</button>', 'fault'); $('f-re').onclick = function () { try { location.reload(); } catch (e2) {} }; });
 
 /* ------------------------------------------------------------------- loop */
+function svgLine(samples, id0, id1) {
+  var d = '', pen = false, step = Math.max(1, Math.ceil(samples.length / 240));
+  for (var i = 0; i < samples.length; i += step) { var s = samples[i], p = project(s.x, s.z, s.m); if (!p.ok) { pen = false; continue; } d += (pen ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); pen = true; }
+  $(id0).setAttribute('d', d); $(id1).setAttribute('d', d);
+}
 function drawPath() {
-  var sid = ST[cur].id, show = sid === 'measure' || sid === 'profile' || sid === 'complete';
-  if (!show) { $('pl0').setAttribute('d', ''); $('pl1').setAttribute('d', ''); $('plv').innerHTML = ''; return; }
-  var d = '', pen = false, step = Math.max(1, Math.ceil(pathSamp.length / 220)), vs = '';
-  if (pathSamp.length > 1) for (var i = 0; i < pathSamp.length; i += step) { var s = pathSamp[i], p = project(s.x, s.z, s.m); if (!p.ok) { pen = false; continue; } d += (pen ? 'L' : 'M') + p.x.toFixed(1) + ' ' + p.y.toFixed(1); pen = true; }
-  for (var k = 0; k < path.length; k++) { var q = project(path[k][0], path[k][1], elevAt(path[k][0], path[k][1])); if (q.ok) vs += '<rect x="' + (q.x - 5).toFixed(1) + '" y="' + (q.y - 5).toFixed(1) + '" width="10" height="10" fill="' + (k === path.length - 1 ? '#ffd23a' : '#04100f') + '" stroke="#ffd23a" stroke-width="2.5"/>'; }
-  $('pl0').setAttribute('d', d); $('pl1').setAttribute('d', d); $('plv').innerHTML = vs;
+  if (tool === 'measure' && path.length) {
+    svgLine(pathSamp.length > 1 ? pathSamp : [], 'pl0', 'pl1'); var vs = '';
+    for (var k = 0; k < path.length; k++) { var q = project(path[k][0], path[k][1], elevAt(path[k][0], path[k][1])); if (q.ok) vs += '<rect x="' + (q.x - 5).toFixed(1) + '" y="' + (q.y - 5).toFixed(1) + '" width="10" height="10" fill="' + (k === path.length - 1 ? '#ffd23a' : '#04100f') + '" stroke="#ffd23a" stroke-width="2.5"/>'; }
+    $('plv').innerHTML = vs;
+  } else { $('pl0').setAttribute('d', ''); $('pl1').setAttribute('d', ''); $('plv').innerHTML = ''; }
+  var dot = $('trd');
+  if (tool === 'water' && trace) {
+    svgLine(trace.pts, 'tr0', 'tr1'); var s = trace.pts[Math.min(trace.pts.length - 1, Math.floor(trace.t * (trace.pts.length - 1)))], p = project(s.x, s.z, s.m);
+    if (p.ok) { dot.style.display = ''; dot.setAttribute('cx', p.x.toFixed(1)); dot.setAttribute('cy', p.y.toFixed(1)); } else dot.style.display = 'none';
+  } else { $('tr0').setAttribute('d', ''); $('tr1').setAttribute('d', ''); dot.style.display = 'none'; }
 }
 function hud() {
   drawPath();
   var ll = toLL(V.x, V.z), m = elevAt(V.x, V.z); $('r-ll').textContent = fmtLL(ll); $('r-el').textContent = 'ELEV ' + num(m * FT) + ' ft';
-  var kmPerPx = 2 * V.dist * Math.tan(cam.fov * Math.PI / 360) / H, steps = [0.1, 0.2, 0.5, 1, 2, 5, 10], s = steps[0]; for (var i = 0; i < steps.length; i++) if (steps[i] / kmPerPx <= 120) s = steps[i];
+  var kmPerPx = 2 * V.dist * Math.tan(cam.fov * Math.PI / 360) / H, steps = [0.1, 0.2, 0.5, 1, 2, 5, 10], s = steps[0]; for (var i = 0; i < steps.length; i++) if (steps[i] / kmPerPx <= 110) s = steps[i];
   $('bar').style.width = Math.round(s / kmPerPx) + 'px'; $('bart').textContent = s < 1 ? (s * 1000) + ' m' : s + ' km';
   $('needle').setAttribute('transform', 'rotate(' + (V.az * 180 / Math.PI).toFixed(1) + ')');
-  var id = ST[cur].id, mk = id === 'inspect' ? insp : (id === 'hydro' ? basin : null), pin = $('pin'), call = $('call'), lead = $('lead');
+  var mk = tool === 'look' ? insp : (tool === 'water' ? trace : null), pin = $('pin'), call = $('call'), lead = $('lead');
   if (mk) {
     var p = project(mk.x, mk.z, mk.m);
     if (p.ok && p.x > 0 && p.x < W && p.y > 0 && p.y < H) {
       pin.style.display = 'block'; pin.style.transform = 'translate(' + p.x.toFixed(1) + 'px,' + p.y.toFixed(1) + 'px)';
-      $('c-h').textContent = id === 'inspect' ? 'ELEVATION' : 'WATERSHED';
-      $('c-b').innerHTML = id === 'inspect' ? '<span>Selected point</span><b>' + num(mk.m * FT) + ' ft</b><span>Slope</span><b>' + mk.slope.toFixed(0) + '° ' + mk.asp + '</b>' : '<span>Drains</span><b>' + mk.km2.toFixed(1) + ' km²</b><span>Outlet</span><b>' + num(mk.m * FT) + ' ft</b>';
-      call.style.display = 'block'; var cw = call.offsetWidth, chh = call.offsetHeight, cx = p.x + 46 + cw > W - 50 ? p.x - 46 - cw : p.x + 46, cy = Math.max(80, p.y - 70 - chh / 2);
-      cx = Math.max(8, cx); call.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
-      var ax = cx > p.x ? cx : cx + cw, ay = cy + chh / 2; lead.setAttribute('d', 'M' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + 'L' + (ax + (cx > p.x ? -14 : 14)).toFixed(1) + ' ' + ay.toFixed(1) + 'L' + ax.toFixed(1) + ' ' + ay.toFixed(1));
+      if (tool === 'look') {
+        $('c-b').innerHTML = '<span>Selected point</span><b>' + num(mk.m * FT) + ' ft</b><span>Slope</span><b>' + mk.slope.toFixed(0) + '° ' + mk.asp + '</b>';
+        call.style.display = 'block'; var cw = call.offsetWidth, chh = call.offsetHeight, cx = p.x + 46 + cw > W - 50 ? p.x - 46 - cw : p.x + 46, cy = Math.max(60, p.y - 70 - chh / 2);
+        cx = Math.max(8, cx); call.style.transform = 'translate(' + cx.toFixed(1) + 'px,' + cy.toFixed(1) + 'px)';
+        var ax = cx > p.x ? cx : cx + cw, ay = cy + chh / 2; lead.setAttribute('d', 'M' + p.x.toFixed(1) + ' ' + p.y.toFixed(1) + 'L' + (ax + (cx > p.x ? -14 : 14)).toFixed(1) + ' ' + ay.toFixed(1) + 'L' + ax.toFixed(1) + ' ' + ay.toFixed(1));
+      } else { call.style.display = 'none'; lead.setAttribute('d', ''); }
       return;
     }
   }
   pin.style.display = 'none'; call.style.display = 'none'; lead.setAttribute('d', '');
 }
+var lastT = 0;
 function frame(now) {
-  requestAnimationFrame(frame);
-  if (anim) anim(now || performance.now());
+  requestAnimationFrame(frame); now = now || performance.now(); var dt = Math.min(0.1, (now - lastT) / 1000); lastT = now;
   if (orbit) { T.az += 0.0022; dirty = true; }
+  if (tool === 'water' && !document.hidden && !realFault) { stepFlow(dt); if (trace) trace.t = (trace.t + dt / Math.max(4, trace.km * 1.2)) % 1; dirty = true; }
   var moving = false, keys = ['x', 'z', 'az', 'pol', 'dist'];
   for (var i = 0; i < keys.length; i++) { var k = keys[i], d = T[k] - V[k]; if (Math.abs(d) > 1e-4) { V[k] += d * 0.14; moving = true; } else V[k] = T[k]; }
   if (!moving && !dirty) return; dirty = false;
-  applyCamera(); renderer.render(scene, cam); layoutLabels(); hud();
-  if (ST[cur].live && moving && pathSamp.length < 2) drawChart();
+  updateTrees(); applyCamera(); renderer.render(scene, cam); layoutLabels(); hud();
 }
-resize(); setEx(EX); setView('facet'); go(0); frame(); bootWorld();
-window.WALLAND = { loadWorld: function (w) { loadWorld(w, 'test'); drawState(); return osmMsg; }, osm: function () { return OSM && { b: OSM.blds.length, km: OSM.km, pois: OSM.pois.length, src: OSM.src }; }, loadOSM: function (j) { loadOSM(j, 'Loaded test'); drawState(); return osmMsg; }, go: go, ST: ST, state: function () { return ST[cur].id; }, pick: function (lat, lon) { var p = toXZ(lat, lon), id = ST[cur].id; if (id === 'measure' || id === 'profile') addPoint(p[0], p[1]); else if (id === 'hydro') delineate(p[0], p[1]); else inspect(p[0], p[1]); }, get basin() { return basin; }, get result() { return result; }, get insp() { return insp; }, pathStats: pathStats, report: report };
+resize(); restored = restore(); setEx(EX); setView(VIEW); setTool(tool);
+if (restored) hint('Restored your last session.', 'RESET', reset); else hint('Drag to turn · pinch to zoom · two fingers to move');
+frame(); bootWorld(); bootHistory();
+window.WALLAND = { tool: setTool, tap: function (lat, lon) { var p = toXZ(lat, lon); tapAt(p[0], p[1]); }, osm: function () { return OSM && { b: OSM.blds.length, km: OSM.km }; }, hist: function () { return HIST; }, layer: function (i) { showLayer(HIST.layers[i]); }, cover: showCover,
+  get trace() { return trace && { km: trace.km, drop: trace.drop, edge: trace.edge }; }, get basin() { return basin; }, get insp() { return insp; }, pathStats: pathStats, trees: function () { return [cones.count, balls.count]; }, view: V, target: T, state: function () { return { tool: tool, dated: dated && dated.id, coverYear: coverYear }; } };
 })();
 </script>
 </body>
